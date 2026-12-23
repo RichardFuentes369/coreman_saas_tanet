@@ -29,15 +29,5 @@ export const HomeLayoutRoutes: Routes = [
     canActivate: [
       indexGuard
     ]
-  },
-  // Página del cliente prueba. El componente vive en clients/prueba/frontend.
-  {
-    path: 'pqr',
-    title: 'PQR',
-    data: { client: 'prueba' },
-    canActivate: [indexGuard, clientGuard],
-    loadChildren: () =>
-      getClientLoader('prueba')?.().then((ext) => ext.CLIENT_ROUTES ?? []) ??
-      Promise.resolve([]),
   }
 ];
