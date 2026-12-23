@@ -1,0 +1,1899 @@
+{
+	"info": {
+		"_postman_id": "fa55962d-3c2f-4de9-848e-1dc0c88b31e6",
+		"name": "coreman",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "7819792"
+	},
+	"item": [
+		{
+			"name": "modules",
+			"item": [
+				{
+					"name": "permisos",
+					"item": [
+						{
+							"name": "crear-modulo-permiso",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{tokenAdmin}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"modulo_padre_id\": 0,\r\n    \"tiene_submodulos\": false,\r\n    \"tiene_permisos\": false,\r\n    \"nombre\": \"Nompre del permiso\",\r\n    \"permiso\": \"nombre_del_permiso\",\r\n    \"descripcion\": \"Aqui_la_descripcion_del_permiso\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "localhost:3000/api/modulos/crear-modulo-permiso",
+									"host": [
+										"localhost"
+									],
+									"port": "3000",
+									"path": [
+										"api",
+										"modulos",
+										"crear-modulo-permiso"
+									]
+								},
+								"description": "Este enpoint servira para crear Modulos y permisos disponibles en la aplicacion.\n\nPara crear modulos el modulo_padre_id debe ser 0, si no lo tomara como un submodulo o permiso."
+							},
+							"response": []
+						},
+						{
+							"name": "eliminar-modulo-permiso",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{tokenAdmin}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "localhost:3000/api/modulos/eliminar-modulo-permiso?idPermiso=71",
+									"host": [
+										"localhost"
+									],
+									"port": "3000",
+									"path": [
+										"api",
+										"modulos",
+										"eliminar-modulo-permiso"
+									],
+									"query": [
+										{
+											"key": "idPermiso",
+											"value": "71"
+										}
+									]
+								},
+								"description": "Este enpoint servira para eliminar Modulos y permisos disponibles en la aplicacion.\n\nPara eliminar modulos el modulo_padre_id debe ser 0, si no lo tomara como un submodulo o permiso."
+							},
+							"response": []
+						},
+						{
+							"name": "obtener-modulo-permiso",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{tokenAdmin}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "localhost:3000/api/modulos/obtener-modulo-permiso",
+									"host": [
+										"localhost"
+									],
+									"port": "3000",
+									"path": [
+										"api",
+										"modulos",
+										"obtener-modulo-permiso"
+									],
+									"query": [
+										{
+											"key": "modulo_padre_id",
+											"value": "1",
+											"disabled": true
+										},
+										{
+											"key": "permiso",
+											"value": "nombre_del_permiso",
+											"disabled": true
+										}
+									]
+								},
+								"description": "Este enpoint servira para filtrar los modulos o permisos individualmente disponibles en la aplicacion"
+							},
+							"response": []
+						},
+						{
+							"name": "obtener-modulo-permiso-especifico",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{tokenAdmin}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "localhost:3000/api/modulos/obtener-modulo-permiso?modulo_padre_id=0&permiso=nombre_del_permiso",
+									"host": [
+										"localhost"
+									],
+									"port": "3000",
+									"path": [
+										"api",
+										"modulos",
+										"obtener-modulo-permiso"
+									],
+									"query": [
+										{
+											"key": "modulo_padre_id",
+											"value": "0"
+										},
+										{
+											"key": "permiso",
+											"value": "nombre_del_permiso"
+										}
+									]
+								},
+								"description": "Este enpoint servira para filtrar los modulos o permisos individualmente disponibles en la aplicacion"
+							},
+							"response": []
+						},
+						{
+							"name": "obtener-permisos-por-modulo",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "localhost:3000/api/modulos/obtener-permisos-por-modulo/0?page=1&limit=10&field=id&order=asc&lang=es",
+									"host": [
+										"localhost"
+									],
+									"port": "3000",
+									"path": [
+										"api",
+										"modulos",
+										"obtener-permisos-por-modulo",
+										"0"
+									],
+									"query": [
+										{
+											"key": "page",
+											"value": "1"
+										},
+										{
+											"key": "limit",
+											"value": "10"
+										},
+										{
+											"key": "field",
+											"value": "id"
+										},
+										{
+											"key": "order",
+											"value": "asc"
+										},
+										{
+											"key": "lang",
+											"value": "es"
+										}
+									]
+								},
+								"description": "Este enpoint servira para listar los hijos disponibles de la aplicacion, es importante el id luego de getPermisosSobrePadre"
+							},
+							"response": []
+						},
+						{
+							"name": "obtener-modulo-permiso",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{tokenAdmin}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "localhost:3000/api/modulos/obtener-modulo-permiso?idModulo=1",
+									"host": [
+										"localhost"
+									],
+									"port": "3000",
+									"path": [
+										"api",
+										"modulos",
+										"obtener-modulo-permiso"
+									],
+									"query": [
+										{
+											"key": "idModulo",
+											"value": "1"
+										}
+									]
+								},
+								"description": "Este enpoint servira para saber si tiene submodulos o no \"hijos\""
+							},
+							"response": []
+						},
+						{
+							"name": "editar-modulo-permiso",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{tokenAdmin}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PATCH",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"nombre\": \"Usuarios\",\n    \"permiso\": \"usuarios\",\n    \"descripcion\": \"Modulo usuarios\",\n    \"tiene_permisos\": false,\n    \"tiene_submodulos\": true\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "localhost:3000/api/modulos/editar-modulo-permiso?idPermiso=1&lang=es",
+									"host": [
+										"localhost"
+									],
+									"port": "3000",
+									"path": [
+										"api",
+										"modulos",
+										"editar-modulo-permiso"
+									],
+									"query": [
+										{
+											"key": "idPermiso",
+											"value": "1"
+										},
+										{
+											"key": "lang",
+											"value": "es"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "users",
+			"item": [
+				{
+					"name": "admin",
+					"item": [
+						{
+							"name": "auth",
+							"item": [
+								{
+									"name": "singinAdmin",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{tokenAdmin}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"username\": \"admin1@correo.com\",\r\n    \"pass\": \"Qwerty9601\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "localhost:3000/api/authadmin/login",
+											"host": [
+												"localhost"
+											],
+											"port": "3000",
+											"path": [
+												"api",
+												"authadmin",
+												"login"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "refreshAdmin",
+									"request": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"token\": \"{{tokenAdmin}}\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "localhost:3000/api/authadmin/refresh?lang=es",
+											"host": [
+												"localhost"
+											],
+											"port": "3000",
+											"path": [
+												"api",
+												"authadmin",
+												"refresh"
+											],
+											"query": [
+												{
+													"key": "lang",
+													"value": "es"
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "profileAdmin",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{tokenAdmin}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "localhost:3000/api/authadmin/profile?lang=es",
+											"host": [
+												"localhost"
+											],
+											"port": "3000",
+											"path": [
+												"api",
+												"authadmin",
+												"profile"
+											],
+											"query": [
+												{
+													"key": "lang",
+													"value": "es"
+												}
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "permission",
+							"item": [
+								{
+									"name": "mis-permisos",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{tokenAdmin}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "localhost:3000/api/asignacion/mis-permisos?idUser=1",
+											"host": [
+												"localhost"
+											],
+											"port": "3000",
+											"path": [
+												"api",
+												"asignacion",
+												"mis-permisos"
+											],
+											"query": [
+												{
+													"key": "idUser",
+													"value": "1"
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "validar-acceso-permiso-usuario",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{tokenAdmin}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "localhost:3000/api/asignacion/validar-acceso-permiso-usuario?idModulo=1&nombre=administradores&idUser=1",
+											"host": [
+												"localhost"
+											],
+											"port": "3000",
+											"path": [
+												"api",
+												"asignacion",
+												"validar-acceso-permiso-usuario"
+											],
+											"query": [
+												{
+													"key": "idModulo",
+													"value": "1"
+												},
+												{
+													"key": "nombre",
+													"value": "administradores"
+												},
+												{
+													"key": "idUser",
+													"value": "1"
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "listar_mis_permisos_modulo",
+									"request": {
+										"auth": {
+											"type": "noauth"
+										},
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "localhost:3000/api/asignacion/mis-permisos?idUser=1&heredadosDe=usuarios",
+											"host": [
+												"localhost"
+											],
+											"port": "3000",
+											"path": [
+												"api",
+												"asignacion",
+												"mis-permisos"
+											],
+											"query": [
+												{
+													"key": "idUser",
+													"value": "1"
+												},
+												{
+													"key": "heredadosDe",
+													"value": "usuarios"
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "actualizar-asignacion-permiso",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{tokenAdmin}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "PUT",
+										"header": [],
+										"url": {
+											"raw": "localhost:3000/api/asignacion/actualizar-asignacion-permiso?idUser=1&opcion=1&idPermiso=3&idPadre=1",
+											"host": [
+												"localhost"
+											],
+											"port": "3000",
+											"path": [
+												"api",
+												"asignacion",
+												"actualizar-asignacion-permiso"
+											],
+											"query": [
+												{
+													"key": "idUser",
+													"value": "1"
+												},
+												{
+													"key": "opcion",
+													"value": "1"
+												},
+												{
+													"key": "idPermiso",
+													"value": "3"
+												},
+												{
+													"key": "idPadre",
+													"value": "1"
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "obtener-permisos-por-usuario",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{tokenAdmin}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "localhost:3000/api/asignacion/obtener-permisos-por-usuario?userId=1",
+											"host": [
+												"localhost"
+											],
+											"port": "3000",
+											"path": [
+												"api",
+												"asignacion",
+												"obtener-permisos-por-usuario"
+											],
+											"query": [
+												{
+													"key": "userId",
+													"value": "1"
+												}
+											]
+										},
+										"description": "Este enpoint servira para armar un merge entre los permisos disponibles y los que tiene el usuario habilitado para posteriormente asignar o no"
+									},
+									"response": []
+								},
+								{
+									"name": "reporte-permisos-asignados",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "localhost:3000/api/asignacion/reporte-permisos-asignados?modulo=null&submodulo=null&permiso=null&page=null&limit=null&lang=es",
+											"host": [
+												"localhost"
+											],
+											"port": "3000",
+											"path": [
+												"api",
+												"asignacion",
+												"reporte-permisos-asignados"
+											],
+											"query": [
+												{
+													"key": "modulo",
+													"value": "null"
+												},
+												{
+													"key": "submodulo",
+													"value": "null"
+												},
+												{
+													"key": "permiso",
+													"value": "null"
+												},
+												{
+													"key": "page",
+													"value": "null"
+												},
+												{
+													"key": "limit",
+													"value": "null"
+												},
+												{
+													"key": "lang",
+													"value": "es"
+												}
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "user",
+							"item": [
+								{
+									"name": "obtener-usuarios-administradores",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{tokenAdmin}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "localhost:3000/api/admin/obtener-usuarios-administradores?page=1&limit=2&field=id&order=asc&lang=en",
+											"host": [
+												"localhost"
+											],
+											"port": "3000",
+											"path": [
+												"api",
+												"admin",
+												"obtener-usuarios-administradores"
+											],
+											"query": [
+												{
+													"key": "page",
+													"value": "1"
+												},
+												{
+													"key": "limit",
+													"value": "2"
+												},
+												{
+													"key": "field",
+													"value": "id"
+												},
+												{
+													"key": "order",
+													"value": "asc"
+												},
+												{
+													"key": "lang",
+													"value": "en"
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "obtener-usuario-administrador",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{tokenAdmin}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "GET",
+										"header": [
+											{
+												"key": "",
+												"value": "",
+												"type": "text"
+											}
+										],
+										"url": {
+											"raw": "localhost:3000/api/admin/obtener-usuario-administrador?_id=1",
+											"host": [
+												"localhost"
+											],
+											"port": "3000",
+											"path": [
+												"api",
+												"admin",
+												"obtener-usuario-administrador"
+											],
+											"query": [
+												{
+													"key": "_id",
+													"value": "1"
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "crear-usuario-admininistrador",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{tokenAdmin}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"firstName\": \"Admin{{incremental}}\",\r\n    \"lastName\": \"Admin{{incremental}}\",\r\n    \"password\": \"Qwerty9601\",\r\n    \"email\": \"admin{{incremental}}@gmail.com\",\r\n    \"isActive\": true\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "localhost:3000/api/admin/crear-usuario-admininistrador?lang=es",
+											"host": [
+												"localhost"
+											],
+											"port": "3000",
+											"path": [
+												"api",
+												"admin",
+												"crear-usuario-admininistrador"
+											],
+											"query": [
+												{
+													"key": "lang",
+													"value": "es"
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "eliminar-usuario-admininistrador",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{tokenAdmin}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "DELETE",
+										"header": [],
+										"url": {
+											"raw": "localhost:3000/api/admin/eliminar-usuario-admininistrador?_id=12,18,19",
+											"host": [
+												"localhost"
+											],
+											"port": "3000",
+											"path": [
+												"api",
+												"admin",
+												"eliminar-usuario-admininistrador"
+											],
+											"query": [
+												{
+													"key": "_id",
+													"value": "12,18,19"
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "editar-usuario-administrador",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{tokenAdmin}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "PATCH",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"firstName\": \"Admin1\",\r\n    \"lastName\": \"Principal\",\r\n    \"isActive\": true\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "localhost:3000/api/admin/editar-usuario-administrador?_id=1",
+											"host": [
+												"localhost"
+											],
+											"port": "3000",
+											"path": [
+												"api",
+												"admin",
+												"editar-usuario-administrador"
+											],
+											"query": [
+												{
+													"key": "_id",
+													"value": "1"
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "actualizar-estado-admininistrador",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{tokenAdmin}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "PATCH",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"id\": [3,4],\r\n    \"option\": \"0\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "localhost:3000/api/admin/actualizar-estado-admininistrador",
+											"host": [
+												"localhost"
+											],
+											"port": "3000",
+											"path": [
+												"api",
+												"admin",
+												"actualizar-estado-admininistrador"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "contadores",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "http://localhost:3000/api/admin/obtener-contadores-usuarios-administradores/?lang=es",
+											"protocol": "http",
+											"host": [
+												"localhost"
+											],
+											"port": "3000",
+											"path": [
+												"api",
+												"admin",
+												"obtener-contadores-usuarios-administradores",
+												""
+											],
+											"query": [
+												{
+													"key": "lang",
+													"value": "es"
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "reporte-usuarios-administradores",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "http://localhost:3000/api/admin/csv?id=true&email=true&firstName=true",
+											"protocol": "http",
+											"host": [
+												"localhost"
+											],
+											"port": "3000",
+											"path": [
+												"api",
+												"admin",
+												"csv"
+											],
+											"query": [
+												{
+													"key": "id",
+													"value": "true"
+												},
+												{
+													"key": "email",
+													"value": "true"
+												},
+												{
+													"key": "firstName",
+													"value": "true"
+												}
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "final",
+					"item": [
+						{
+							"name": "user",
+							"item": [
+								{
+									"name": "obtener-usuarios-finales",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "",
+													"type": "string"
+												}
+											]
+										},
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "localhost:3000/api/user/obtener-usuarios-finales?page=1&limit=10&field=id&order=asc",
+											"host": [
+												"localhost"
+											],
+											"port": "3000",
+											"path": [
+												"api",
+												"user",
+												"obtener-usuarios-finales"
+											],
+											"query": [
+												{
+													"key": "page",
+													"value": "1"
+												},
+												{
+													"key": "limit",
+													"value": "10"
+												},
+												{
+													"key": "field",
+													"value": "id"
+												},
+												{
+													"key": "order",
+													"value": "asc"
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "obtener-usuario-final",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{tokenAdmin}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "localhost:3000/api/user/obtener-usuario-final?_id=1",
+											"host": [
+												"localhost"
+											],
+											"port": "3000",
+											"path": [
+												"api",
+												"user",
+												"obtener-usuario-final"
+											],
+											"query": [
+												{
+													"key": "_id",
+													"value": "1"
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "crear-usuario-final",
+									"request": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"firstName\": \"final{{incremental}}\",\r\n    \"lastName\": \"final{{incremental}}\",\r\n    \"password\": \"Qwerty9601\",\r\n    \"email\": \"final{{incremental}}@gmail.com\",\r\n    \"isActive\": true\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "localhost:3000/api/user/crear-usuario-final",
+											"host": [
+												"localhost"
+											],
+											"port": "3000",
+											"path": [
+												"api",
+												"user",
+												"crear-usuario-final"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "eliminar-usuario-final",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{tokenAdmin}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "DELETE",
+										"header": [],
+										"url": {
+											"raw": "localhost:3000/api/user/eliminar-usuario-final?_id=43,44,45",
+											"host": [
+												"localhost"
+											],
+											"port": "3000",
+											"path": [
+												"api",
+												"user",
+												"eliminar-usuario-final"
+											],
+											"query": [
+												{
+													"key": "_id",
+													"value": "43,44,45"
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "actualizar-usuario-final",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{tokenAdmin}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "PATCH",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"firstName\": \"Javier\",\r\n    \"lastName\": \"Baron\",\r\n    \"isActive\": true\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "localhost:3000/api/user/actualizar-usuario-final?_id=1",
+											"host": [
+												"localhost"
+											],
+											"port": "3000",
+											"path": [
+												"api",
+												"user",
+												"actualizar-usuario-final"
+											],
+											"query": [
+												{
+													"key": "_id",
+													"value": "1"
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "actualizar-estado-usuario-final",
+									"request": {
+										"method": "PATCH",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"id\": [50],\r\n    \"option\": \"1\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "localhost:3000/api/user/actualizar-estado-usuario-final",
+											"host": [
+												"localhost"
+											],
+											"port": "3000",
+											"path": [
+												"api",
+												"user",
+												"actualizar-estado-usuario-final"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "reporte-usuarios-finales",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "http://localhost:3000/api/user/excel?email=true&firstName=true",
+											"protocol": "http",
+											"host": [
+												"localhost"
+											],
+											"port": "3000",
+											"path": [
+												"api",
+												"user",
+												"excel"
+											],
+											"query": [
+												{
+													"key": "email",
+													"value": "true"
+												},
+												{
+													"key": "firstName",
+													"value": "true"
+												}
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "auth",
+							"item": [
+								{
+									"name": "singinUser",
+									"request": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"username\": \"final1@gmail.com\",\r\n    \"pass\": \"Qwerty9601\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "localhost:3000/api/authuser/login",
+											"host": [
+												"localhost"
+											],
+											"port": "3000",
+											"path": [
+												"api",
+												"authuser",
+												"login"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "profileUser",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{tokenUser}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "localhost:3000/api/authuser/profile",
+											"host": [
+												"localhost"
+											],
+											"port": "3000",
+											"path": [
+												"api",
+												"authuser",
+												"profile"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "refreshUser",
+									"request": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"token\": \"{{tokenUser}}\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "localhost:3000/api/authuser/refresh",
+											"host": [
+												"localhost"
+											],
+											"port": "3000",
+											"path": [
+												"api",
+												"authuser",
+												"refresh"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "vars",
+			"item": [
+				{
+					"name": "admin",
+					"item": [
+						{
+							"name": "var",
+							"item": [
+								{
+									"name": "obtener-vars",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "localhost:3000/api/var/obtener-vars-var?page=1&limit=10&field=id&order=asc&lang=en",
+											"host": [
+												"localhost"
+											],
+											"port": "3000",
+											"path": [
+												"api",
+												"var",
+												"obtener-vars-var"
+											],
+											"query": [
+												{
+													"key": "page",
+													"value": "1"
+												},
+												{
+													"key": "limit",
+													"value": "10"
+												},
+												{
+													"key": "field",
+													"value": "id"
+												},
+												{
+													"key": "order",
+													"value": "asc"
+												},
+												{
+													"key": "lang",
+													"value": "en"
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "obtener-var",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{tokenAdmin}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "localhost:3000/api/var/obtener-var-var?_id=1&lang=en",
+											"host": [
+												"localhost"
+											],
+											"port": "3000",
+											"path": [
+												"api",
+												"var",
+												"obtener-var-var"
+											],
+											"query": [
+												{
+													"key": "_id",
+													"value": "1"
+												},
+												{
+													"key": "lang",
+													"value": "en"
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "contadores",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "http://localhost:3000/api/var/obtener-contadores-var/?lang=es",
+											"protocol": "http",
+											"host": [
+												"localhost"
+											],
+											"port": "3000",
+											"path": [
+												"api",
+												"var",
+												"obtener-contadores-var",
+												""
+											],
+											"query": [
+												{
+													"key": "lang",
+													"value": "es"
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "crear-var-var",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{tokenAdmin}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"nombre\": \"xxx\",\n    \"valor\": \"bla bla bla\"\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "localhost:3000/api/var/crear-var-var?lang=en",
+											"host": [
+												"localhost"
+											],
+											"port": "3000",
+											"path": [
+												"api",
+												"var",
+												"crear-var-var"
+											],
+											"query": [
+												{
+													"key": "lang",
+													"value": "en"
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "eliminar-var-var",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{tokenAdmin}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "DELETE",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"nombre\": \"xxx\",\n    \"valor\": \"bla bla bla\"\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "localhost:3000/api/var/eliminar-var-var?id=1&lang=en",
+											"host": [
+												"localhost"
+											],
+											"port": "3000",
+											"path": [
+												"api",
+												"var",
+												"eliminar-var-var"
+											],
+											"query": [
+												{
+													"key": "id",
+													"value": "1"
+												},
+												{
+													"key": "lang",
+													"value": "en"
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "editar-var-var",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{tokenAdmin}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "PATCH",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"nombre\": \"BannerBienvenida\",\n    \"valor\": \"Bienvenido al sistema de control de mermas y caducidad\"\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "localhost:3000/api/var/editar-var-var?_id=2",
+											"host": [
+												"localhost"
+											],
+											"port": "3000",
+											"path": [
+												"api",
+												"var",
+												"editar-var-var"
+											],
+											"query": [
+												{
+													"key": "_id",
+													"value": "2"
+												}
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "json",
+							"item": [
+								{
+									"name": "obtener-jsons",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "localhost:3000/api/json/obtener-vars-json?page=1&limit=10&field=id&order=asc&lang=en",
+											"host": [
+												"localhost"
+											],
+											"port": "3000",
+											"path": [
+												"api",
+												"json",
+												"obtener-vars-json"
+											],
+											"query": [
+												{
+													"key": "page",
+													"value": "1"
+												},
+												{
+													"key": "limit",
+													"value": "10"
+												},
+												{
+													"key": "field",
+													"value": "id"
+												},
+												{
+													"key": "order",
+													"value": "asc"
+												},
+												{
+													"key": "lang",
+													"value": "en"
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "obtener-json",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{tokenAdmin}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "localhost:3000/api/json/obtener-var-json?_id=1&lang=en",
+											"host": [
+												"localhost"
+											],
+											"port": "3000",
+											"path": [
+												"api",
+												"json",
+												"obtener-var-json"
+											],
+											"query": [
+												{
+													"key": "_id",
+													"value": "1"
+												},
+												{
+													"key": "lang",
+													"value": "en"
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "contadores",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "http://localhost:3000/api/json/obtener-contadores-json/?lang=es",
+											"protocol": "http",
+											"host": [
+												"localhost"
+											],
+											"port": "3000",
+											"path": [
+												"api",
+												"json",
+												"obtener-contadores-json",
+												""
+											],
+											"query": [
+												{
+													"key": "lang",
+													"value": "es"
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "crear-var-json",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{tokenAdmin}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"nombre\": \"zzz\",\n    \"valor\": {\n        \"light\": {\n            \"layout\": {\n            \"breadcrumbs\": {\n                \"link-disabled\": \"#B6F2C0\",\n                \"link-active\": \"#FFFFFF\",\n                \"link-hover\": \"#EDE4E4\",\n                \"separator\": \"#E8E3E3\"\n            },\n            \"index\": {\n                \"header_color_background\": \"#0b4a75\",\n                \"back_color_background\": \"#EDEDED\",\n                \"back_color_title\": \"#000000\",\n                \"back_color_p\": \"#878382\",\n                \"background_color_card\": \"#FFFFFF\",\n                \"background_color_card_menu\": \"#FAF5F5\",\n                \"backg_color_textcard\": \"#000000\",\n                \"footer_text_background\": \"#FFFFFF\",\n                \"footer_color_background\": \"#878383\"\n            },\n            \"admin\": {\n                \"header_color_background\": \"#069E21\",\n                \"header_text_nickname\": \"#FFFFFF\",\n                \"back_color_title\": \"#000000\",\n                \"back_color_background\": \"#EDEDED\",\n                \"side_color_background\": \"#0b4a75\",\n                \"side_color_icon_text\": \"rgba(255, 255, 255, 0.4)\",\n                \"side_color_hover_icon_text\": \"#0b4a75\",\n                \"side_color_hover_amount\": 20,\n                \"side_line_color_separator\": \"#FFFFFF\",\n                \"menu_color_hover\": \"#E3DEDE\",\n                \"footer_color_background\": \"#575555\",\n                \"footer_color_text\": \"#FFFFFF\"\n            }\n            },\n            \"kpicard\": {\n            \"border_line_color\": \"#0A18F5\",\n            \"background_color\": \"#FFFFFF\",\n            \"text_color\": \"#948F8F\",\n            \"text_number_color\": \"#000000\"\n            },\n            \"card_menu\": {\n            \"text\": \"#000000\",\n            \"hover\": \"#CFCACA\",\n            \"background\": \"#FFFFFF\"\n            },\n            \"grid_table_crud\": {\n            \"text_color\": \"#948F8F\",\n            \"background_color\": \"#FFFFFF\",\n            \"head_text\": \"#FFFFFF\",\n            \"head_background\": \"#0A18F5\",\n            \"row_text_select\": \"#FFFFFF\",\n            \"row_select\": \"#AB0505\",\n            \"button_cargar_excel\": \"#10B981\", \n            \"button_crear\": \"#059669\",\n            \"button_ver\": \"#0A18F5\",\n            \"button_editar\": \"#3B82F6\",\n            \"button_estado_usuario\": \"#F59E0B\",\n            \"button_eliminar_individual\": \"#EF4444\",\n            \"button_eliminar_multiple\": \"#B91C1C\",\n            \"button_asignar_permisos\": \"#E8E417\",\n            \"button_asignar_productos\": \"#6D28D9\",\n            \"button_limpiar\": \"#6B7280\"\n            },\n            \"modal\": {\n            \"fieldset_line_color\": \"#0b4a75\",\n            \"legend_text_color\": \"#0b4a75\",\n            \"label_text_color\": \"#000000\",\n            \"head_text_color\": \"#FFFFFF\",\n            \"head_background_color\": \"#0b4a75\",\n            \"back_color_background\": \"#EDEDED\",\n            \"body_text_color\": \"#948F8F\",\n            \"body_background_color\": \"#FFFFFF\",\n            \"button_cancel_background_color\": \"#8A8484\",\n            \"button_cancel_text_color\": \"#FFFFFF\",\n            \"button_save_background_color\": \"#059669\",\n            \"button_save_text_color\": \"#FFFFFF\",\n            \"button_update_background_color\": \"#3B82F6\",\n            \"button_update_text_color\": \"#FFFFFF\",\n            \"footer_text_color\": \"#948F8F\",\n            \"footer_background_color\": \"#EDEDED\"\n            },\n            \"search\": {\n            \"button_background_color\": \"#0A18F5\",\n            \"icon_background_color\": \"#FFFFFF\",\n            \"head_text_color\": \"#FFFFFF\",\n            \"head_background_color\": \"#0A18F5\"\n            },\n            \"report\": {\n            \"button_background_color\": \"#0A18F5\",\n            \"icon_background_color\": \"#FFFFFF\",\n            \"head_text_color\": \"#FFFFFF\",\n            \"head_background_color\": \"#0A18F5\"\n            }\n        },\n        \n        \"dark\": {\n            \"layout\": {\n            \"breadcrumbs\": {\n                \"link-disabled\": \"#B6F2C0\",\n                \"link-active\": \"#FFFFFF\",\n                \"link-hover\": \"#EDE4E4\",\n                \"separator\": \"#E8E3E3\"\n            },\n            \"index\": {\n                \"header_color_background\": \"#000000\",\n                \"back_color_background\": \"#1F1E1E\",\n                \"backg_color_textcard\": \"#000000\",\n                \"back_color_title\": \"#FFFFFF\",\n                \"back_color_p\": \"#FFFFFF\",\n                \"background_color_card\": \"#595454\",\n                \"background_color_card_menu\": \"#EDEDED\",\n                \"footer_text_background\": \"#FFFFFF\",\n                \"footer_color_background\": \"#878383\"\n            },\n            \"admin\": {\n                \"header_color_background\": \"#069E21\",\n                \"header_text_nickname\": \"#FFFFFF\",\n                \"back_color_title\": \"#FFFFFF\",\n                \"back_color_background\": \"#1F1E1E\",\n                \"side_color_background\": \"#000000\",\n                \"side_color_icon_text\": \"rgba(255, 255, 255, 0.4)\",\n                \"side_color_hover_icon_text\": \"#0b4a75\",\n                \"side_color_hover_amount\": 20,\n                \"side_line_color_separator\": \"#FFFFFF\",\n                \"menu_color_hover\": \"#E3DEDE\",\n                \"footer_color_background\": \"#575555\",\n                \"footer_color_text\": \"#FFFFFF\"\n            }\n            },\n            \"kpicard\": {\n            \"border_line_color\": \"#157D00\",\n            \"background_color\": \"#DBD5D5\",\n            \"text_color\": \"#000000\",\n            \"text_number_color\": \"#000000\"\n            },\n            \"card_menu\": {\n            \"text\": \"#FFFFFF\",\n            \"hover\": \"#CFCACA\",\n            \"background\": \"#474747\"\n            },\n            \"grid_table_crud\": {\n            \"text_color\": \"#000000\",\n            \"background_color\": \"#DBD5D5\",\n            \"head_text\": \"#FFFFFF\",\n            \"head_background\": \"#111827\",\n            \"row_text_select\": \"#FFFFFF\",\n            \"row_select\": \"#1e3a8a\",\n            \"button_cargar_excel\": \"#065F46\", \n            \"button_crear\": \"#047857\",\n            \"button_ver\": \"#4338CA\",\n            \"button_editar\": \"#2563EB\",\n            \"button_estado_usuario\": \"#D97706\",\n            \"button_eliminar_individual\": \"#DC2626\",\n            \"button_eliminar_multiple\": \"#991B1B\",\n            \"button_asignar_permisos\": \"#CA8A04\",\n            \"button_asignar_productos\": \"#7C3AED\",\n            \"button_limpiar\": \"#4B5563\"\n            },\n            \"modal\": {\n            \"fieldset_line_color\": \"#0b4a75\",\n            \"legend_text_color\": \"#FFFFFF\",\n            \"label_text_color\": \"#FFFFFF\",\n            \"head_text_color\": \"#FFFFFF\",\n            \"head_background_color\": \"#000000\",\n            \"back_color_background\": \"#1F1E1E\",\n            \"body_text_color\": \"#948F8F\",\n            \"body_background_color\": \"#FFFFFF\",\n            \"button_cancel_background_color\": \"#8A8484\",\n            \"button_cancel_text_color\": \"#FFFFFF\",\n            \"button_save_background_color\": \"#047857\",\n            \"button_save_text_color\": \"#FFFFFF\",\n            \"button_update_background_color\": \"#2563EB\",\n            \"button_update_text_color\": \"#FFFFFF\",\n            \"footer_text_color\": \"#948F8F\",\n            \"footer_background_color\": \"#1F1E1E\"\n            },\n            \"search\": {\n            \"button_background_color\": \"#111827\",\n            \"icon_background_color\": \"#FFFFFF\",\n            \"head_text_color\": \"#FFFFFF\",\n            \"head_background_color\": \"#111827\"\n            },\n            \"report\": {\n            \"button_background_color\": \"#111827\",\n            \"icon_background_color\": \"#FFFFFF\",\n            \"head_text_color\": \"#FFFFFF\",\n            \"head_background_color\": \"#111827\"\n            }\n        }\n    }\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "localhost:3000/api/json/crear-var-json?lang=en",
+											"host": [
+												"localhost"
+											],
+											"port": "3000",
+											"path": [
+												"api",
+												"json",
+												"crear-var-json"
+											],
+											"query": [
+												{
+													"key": "lang",
+													"value": "en"
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "eliminar-var-json",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{tokenAdmin}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "DELETE",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"nombre\": \"zzz\",\n    \"valor\": {\n        \"light\": {\n            \"layout\": {\n            \"breadcrumbs\": {\n                \"link-disabled\": \"#B6F2C0\",\n                \"link-active\": \"#FFFFFF\",\n                \"link-hover\": \"#EDE4E4\",\n                \"separator\": \"#E8E3E3\"\n            },\n            \"index\": {\n                \"header_color_background\": \"#0b4a75\",\n                \"back_color_background\": \"#EDEDED\",\n                \"back_color_title\": \"#000000\",\n                \"back_color_p\": \"#878382\",\n                \"background_color_card\": \"#FFFFFF\",\n                \"background_color_card_menu\": \"#FAF5F5\",\n                \"backg_color_textcard\": \"#000000\",\n                \"footer_text_background\": \"#FFFFFF\",\n                \"footer_color_background\": \"#878383\"\n            },\n            \"admin\": {\n                \"header_color_background\": \"#069E21\",\n                \"header_text_nickname\": \"#FFFFFF\",\n                \"back_color_title\": \"#000000\",\n                \"back_color_background\": \"#EDEDED\",\n                \"side_color_background\": \"#0b4a75\",\n                \"side_color_icon_text\": \"rgba(255, 255, 255, 0.4)\",\n                \"side_color_hover_icon_text\": \"#0b4a75\",\n                \"side_color_hover_amount\": 20,\n                \"side_line_color_separator\": \"#FFFFFF\",\n                \"menu_color_hover\": \"#E3DEDE\",\n                \"footer_color_background\": \"#575555\",\n                \"footer_color_text\": \"#FFFFFF\"\n            }\n            },\n            \"kpicard\": {\n            \"border_line_color\": \"#0A18F5\",\n            \"background_color\": \"#FFFFFF\",\n            \"text_color\": \"#948F8F\",\n            \"text_number_color\": \"#000000\"\n            },\n            \"card_menu\": {\n            \"text\": \"#000000\",\n            \"hover\": \"#CFCACA\",\n            \"background\": \"#FFFFFF\"\n            },\n            \"grid_table_crud\": {\n            \"text_color\": \"#948F8F\",\n            \"background_color\": \"#FFFFFF\",\n            \"head_text\": \"#FFFFFF\",\n            \"head_background\": \"#0A18F5\",\n            \"row_text_select\": \"#FFFFFF\",\n            \"row_select\": \"#AB0505\",\n            \"button_cargar_excel\": \"#10B981\", \n            \"button_crear\": \"#059669\",\n            \"button_ver\": \"#0A18F5\",\n            \"button_editar\": \"#3B82F6\",\n            \"button_estado_usuario\": \"#F59E0B\",\n            \"button_eliminar_individual\": \"#EF4444\",\n            \"button_eliminar_multiple\": \"#B91C1C\",\n            \"button_asignar_permisos\": \"#E8E417\",\n            \"button_asignar_productos\": \"#6D28D9\",\n            \"button_limpiar\": \"#6B7280\"\n            },\n            \"modal\": {\n            \"fieldset_line_color\": \"#0b4a75\",\n            \"legend_text_color\": \"#0b4a75\",\n            \"label_text_color\": \"#000000\",\n            \"head_text_color\": \"#FFFFFF\",\n            \"head_background_color\": \"#0b4a75\",\n            \"back_color_background\": \"#EDEDED\",\n            \"body_text_color\": \"#948F8F\",\n            \"body_background_color\": \"#FFFFFF\",\n            \"button_cancel_background_color\": \"#8A8484\",\n            \"button_cancel_text_color\": \"#FFFFFF\",\n            \"button_save_background_color\": \"#059669\",\n            \"button_save_text_color\": \"#FFFFFF\",\n            \"button_update_background_color\": \"#3B82F6\",\n            \"button_update_text_color\": \"#FFFFFF\",\n            \"footer_text_color\": \"#948F8F\",\n            \"footer_background_color\": \"#EDEDED\"\n            },\n            \"search\": {\n            \"button_background_color\": \"#0A18F5\",\n            \"icon_background_color\": \"#FFFFFF\",\n            \"head_text_color\": \"#FFFFFF\",\n            \"head_background_color\": \"#0A18F5\"\n            },\n            \"report\": {\n            \"button_background_color\": \"#0A18F5\",\n            \"icon_background_color\": \"#FFFFFF\",\n            \"head_text_color\": \"#FFFFFF\",\n            \"head_background_color\": \"#0A18F5\"\n            }\n        },\n        \n        \"dark\": {\n            \"layout\": {\n            \"breadcrumbs\": {\n                \"link-disabled\": \"#B6F2C0\",\n                \"link-active\": \"#FFFFFF\",\n                \"link-hover\": \"#EDE4E4\",\n                \"separator\": \"#E8E3E3\"\n            },\n            \"index\": {\n                \"header_color_background\": \"#000000\",\n                \"back_color_background\": \"#1F1E1E\",\n                \"backg_color_textcard\": \"#000000\",\n                \"back_color_title\": \"#FFFFFF\",\n                \"back_color_p\": \"#FFFFFF\",\n                \"background_color_card\": \"#595454\",\n                \"background_color_card_menu\": \"#EDEDED\",\n                \"footer_text_background\": \"#FFFFFF\",\n                \"footer_color_background\": \"#878383\"\n            },\n            \"admin\": {\n                \"header_color_background\": \"#069E21\",\n                \"header_text_nickname\": \"#FFFFFF\",\n                \"back_color_title\": \"#FFFFFF\",\n                \"back_color_background\": \"#1F1E1E\",\n                \"side_color_background\": \"#000000\",\n                \"side_color_icon_text\": \"rgba(255, 255, 255, 0.4)\",\n                \"side_color_hover_icon_text\": \"#0b4a75\",\n                \"side_color_hover_amount\": 20,\n                \"side_line_color_separator\": \"#FFFFFF\",\n                \"menu_color_hover\": \"#E3DEDE\",\n                \"footer_color_background\": \"#575555\",\n                \"footer_color_text\": \"#FFFFFF\"\n            }\n            },\n            \"kpicard\": {\n            \"border_line_color\": \"#157D00\",\n            \"background_color\": \"#DBD5D5\",\n            \"text_color\": \"#000000\",\n            \"text_number_color\": \"#000000\"\n            },\n            \"card_menu\": {\n            \"text\": \"#FFFFFF\",\n            \"hover\": \"#CFCACA\",\n            \"background\": \"#474747\"\n            },\n            \"grid_table_crud\": {\n            \"text_color\": \"#000000\",\n            \"background_color\": \"#DBD5D5\",\n            \"head_text\": \"#FFFFFF\",\n            \"head_background\": \"#111827\",\n            \"row_text_select\": \"#FFFFFF\",\n            \"row_select\": \"#1e3a8a\",\n            \"button_cargar_excel\": \"#065F46\", \n            \"button_crear\": \"#047857\",\n            \"button_ver\": \"#4338CA\",\n            \"button_editar\": \"#2563EB\",\n            \"button_estado_usuario\": \"#D97706\",\n            \"button_eliminar_individual\": \"#DC2626\",\n            \"button_eliminar_multiple\": \"#991B1B\",\n            \"button_asignar_permisos\": \"#CA8A04\",\n            \"button_asignar_productos\": \"#7C3AED\",\n            \"button_limpiar\": \"#4B5563\"\n            },\n            \"modal\": {\n            \"fieldset_line_color\": \"#0b4a75\",\n            \"legend_text_color\": \"#FFFFFF\",\n            \"label_text_color\": \"#FFFFFF\",\n            \"head_text_color\": \"#FFFFFF\",\n            \"head_background_color\": \"#000000\",\n            \"back_color_background\": \"#1F1E1E\",\n            \"body_text_color\": \"#948F8F\",\n            \"body_background_color\": \"#FFFFFF\",\n            \"button_cancel_background_color\": \"#8A8484\",\n            \"button_cancel_text_color\": \"#FFFFFF\",\n            \"button_save_background_color\": \"#047857\",\n            \"button_save_text_color\": \"#FFFFFF\",\n            \"button_update_background_color\": \"#2563EB\",\n            \"button_update_text_color\": \"#FFFFFF\",\n            \"footer_text_color\": \"#948F8F\",\n            \"footer_background_color\": \"#1F1E1E\"\n            },\n            \"search\": {\n            \"button_background_color\": \"#111827\",\n            \"icon_background_color\": \"#FFFFFF\",\n            \"head_text_color\": \"#FFFFFF\",\n            \"head_background_color\": \"#111827\"\n            },\n            \"report\": {\n            \"button_background_color\": \"#111827\",\n            \"icon_background_color\": \"#FFFFFF\",\n            \"head_text_color\": \"#FFFFFF\",\n            \"head_background_color\": \"#111827\"\n            }\n        }\n    }\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "localhost:3000/api/json/eliminar-var-json?id=1&lang=en",
+											"host": [
+												"localhost"
+											],
+											"port": "3000",
+											"path": [
+												"api",
+												"json",
+												"eliminar-var-json"
+											],
+											"query": [
+												{
+													"key": "id",
+													"value": "1"
+												},
+												{
+													"key": "lang",
+													"value": "en"
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "editar-var-json",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{tokenAdmin}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "PUT",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"nombre\": \"link_rrss\",\n    \"valor\": \"{\\\"protocolo_socket_barcode\\\":\\\"http\\\",\\\"ip_socket_barcode\\\":\\\"192.168.1.6\\\",\\\"puerto_socket_barcode\\\":\\\"3000\\\"}\"\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "localhost:3000/api/json/editar-var-json?_id=21",
+											"host": [
+												"localhost"
+											],
+											"port": "3000",
+											"path": [
+												"api",
+												"json",
+												"editar-var-json"
+											],
+											"query": [
+												{
+													"key": "_id",
+													"value": "21"
+												}
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	]
+}

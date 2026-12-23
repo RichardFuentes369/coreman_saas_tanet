@@ -1,0 +1,13 @@
+{
+  "WORD_ADMIN": "Amtsperson",
+  "WORD_USER": "Standard",
+  "TITLE_WELCOME": "Willkommen",
+  "PLACEHOLDER_EMAIL": "E-Mail",
+  "PLACEHOLDER_PASSWORD": "Passwort",
+  "LABEL_REMEMBER": "Merken",
+  "TEXT_LOGIN": "Anmelden",
+  "TEXT_FORGOT_PASSWORD": "Passwort vergessen!",
+  "TEXT_CREATE_ACCOUNT": "Konto erstellen!",
+  "ACCESS_TEXT": "Systemzugang",
+  "MESSAGE_INPUT_CREDENTIALS": "Geben Sie Ihre Anmeldedaten ein, um fortzufahren"
+}

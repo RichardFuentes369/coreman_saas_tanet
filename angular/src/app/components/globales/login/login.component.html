@@ -1,0 +1,87 @@
+<div class="card shadow card-custom">
+  <div class="card-glow-effect"></div>
+  <div class="login-card-body">
+
+    <!-- CONTENEDOR DE PESTAÑAS AJUSTADO Y CENTRADO -->
+    <div class="d-flex justify-content-center mb-4">
+      <div class="d-inline-flex p-1 bg-light border border-light-subtle shadow-sm"
+        style="background-color: #f1f3f5 !important; border-radius: 50rem; width: 280px;">
+
+        <button type="button" class="btn btn-sm flex-fill rounded-pill py-2 font-weight-bold border-0"
+          [ngClass]="isLoginAdmin ? 'bg-white shadow-sm text-dark' : 'text-muted bg-transparent'"
+          style="transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);" (click)="isLoginAdmin = true">
+          {{ 'global-login.WORD_ADMIN' | translate}}
+        </button>
+
+        <button type="button" class="btn btn-sm flex-fill rounded-pill py-2 font-weight-bold border-0"
+          [ngClass]="!isLoginAdmin ? 'bg-white shadow-sm text-dark' : 'text-muted bg-transparent'"
+          style="transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);" (click)="isLoginAdmin = false">
+          {{ 'global-login.WORD_USER' | translate}}
+        </button>
+
+      </div>
+    </div>
+
+    <div class="text-center mb-4">
+      <h1 class="h4 text-gray-900 title-custom font-weight-bold">
+        {{ 'global-login.TITLE_WELCOME' | translate}} {{ this.isLoginAdmin ? 'Admin' : '' }}
+      </h1>
+      <p class="login-subtitle">{{ 'global-login.MESSAGE_INPUT_CREDENTIALS' | translate}}</p>
+    </div>
+
+    <!-- Formulario -->
+    <form class="user">
+      <div class="form-group mb-3">
+        <label for="exampleInputEmail" class="sr-only">{{ 'global-login.PLACEHOLDER_EMAIL' | translate}}</label>
+        <input type="email" class="form-control form-control-user login-subtitle" id="exampleInputEmail"
+          aria-describedby="emailHelp" placeholder="{{ 'global-login.PLACEHOLDER_EMAIL' | translate}}"
+          [(ngModel)]="model.email" name="model.email" aria-label="{{ 'global-login.PLACEHOLDER_EMAIL' | translate}}">
+      </div>
+
+      <div class="form-group mb-3">
+        <div class="input-group password-group">
+          <label for="exampleInputPassword" class="sr-only">{{ 'global-login.PLACEHOLDER_PASSWORD' | translate}}</label>
+          <input [type]="typefield" class="form-control form-control-user login-subtitle" id="exampleInputPassword"
+            placeholder="{{ 'global-login.PLACEHOLDER_PASSWORD' | translate}}" [(ngModel)]="model.password"
+            name="model.password" aria-label="{{ 'global-login.PLACEHOLDER_PASSWORD' | translate}}">
+
+          <button type="button" class="btn-toggle-password" (click)="showPassword()" title="Mostrar/Ocultar contraseña" aria-label="Mostrar u ocultar contraseña">
+            <i class="fas" [ngClass]="typefield === 'text' ? 'fa-eye-slash' : 'fa-eye'"></i>
+          </button>
+        </div>
+      </div>
+
+      @if (this.isLoginAdmin === false) {
+      <div class="form-group mb-4">
+        <div class="custom-control custom-checkbox small remember-me">
+          <input type="checkbox" class="custom-control-input" id="customCheck">
+          <label class="custom-control-label title-custom" for="customCheck">
+            {{ 'global-login.LABEL_REMEMBER' | translate}}
+          </label>
+        </div>
+      </div>
+      }
+
+      @if(isPending){
+      <div class="text-center my-3">
+        <app-globales-loading></app-globales-loading>
+      </div>
+      }
+      @else {
+      <button type="button" class="btn btn-primary btn-user btn-block submit-btn" (click)="ingresar()">
+        {{ 'global-login.TEXT_LOGIN' | translate}}
+      </button>
+      @if (this.isLoginAdmin === false) {
+      <button type="button" class="btn btn-primary btn-user btn-block submit-btn" (click)="nuevoRegistro()">
+        {{ 'global-login.TEXT_CREATE_ACCOUNT' | translate}}
+      </button>
+      }
+      <button type="button" class="btn btn-primary btn-user btn-block submit-btn" (click)="cambioPassword()">
+        {{ 'global-login.TEXT_FORGOT_PASSWORD' | translate}}
+      </button>
+      }
+    </form>
+
+    <hr class="divider-custom my-4">
+  </div>
+</div>

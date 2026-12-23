@@ -1,0 +1,72 @@
+<div class="mb-4 border-0 rounded-0">
+  <div class="d-flex justify-content-between align-items-center pb-2" [class]="posicionMenu === 'navbar' ? 'p-0' : 'px-3'">
+    <h4 class="m-0 fw-bold title-custom" [innerHTML]="'mod-users.ASSIGMENT_ADMIN_TITLE' | translate:title"></h4>
+    <span class="custom-tooltip tooltip-left mt-1 mb-1" 
+      [attr.data-title]="mostrarCards === true ? ('global-card.WORD_SHOW' | translate) : ('global-card.WORD_HIDE' | translate)" 
+      (click)="toggleAllCollapse()">
+      <button class="btn btn-sm btn-light rounded-circle shadow-sm">
+        <i [class]="mostratTodo ? 'fa fa-chevron-down' : 'fa fa-chevron-up'"></i>
+      </button>
+    </span>
+  </div>
+  <hr class="mt-0 line-title-custom" [class]="posicionMenu === 'navbar' ? 'p-0' : 'ml-3 mr-3'">
+  <div class="pt-0" style="position: relative;" [class]="posicionMenu === 'navbar' ? 'p-0' : 'p-3'">
+    <div class="rounded-0">
+      <div class="pt-2 pb-2">
+        @for (modulos of permisos; track modulos.mpm_permiso) {
+        <div class="card-custom card border mb-2 p-2">
+          <div class="card-header card-custom d-flex justify-content-between align-items-center bg-white border-bottom-0 pt-0 pb-0">
+            <input class="form-check-input static-check my-auto ml-0" type="checkbox" [checked]="modulos.asignado === 1"
+              (change)="asignarPermiso(modulos)">
+            <a class="btn btn-link p-0 ml-4 nav-link fw-bold"
+              (click)="toggleCollapse(modulos.mpm_permiso, modulos.mpm_toogle)">
+              {{ modulos.mpm_nombre }}
+            </a>
+            <span class="custom-tooltip tooltip-left mt-1 mb-1" [attr.data-title]="mostrarCards ? ('global-card.WORD_HIDE' | translate) : ('global-card.WORD_SHOW' | translate)">
+              <button class="btn btn-sm btn-light rounded-circle shadow-sm" (click)="toggleCollapse(modulos.mpm_permiso, modulos.mpm_toogle)">
+                <i [class]="modulos.mpm_toogle ? 'fa fa-chevron-up' : 'fa fa-chevron-down'"></i>
+              </button>
+            </span>
+          </div>
+
+          @if (modulos.mpm_toogle) {
+          <div class="card-body p-2 pb-0 pt-0" [class.animate__fadeIn]="mostrarCards" [class.animate__fadeOut]="!mostrarCards">
+            @for (subModulos of modulos.children; track subModulos.mpm_permiso) {
+            <div class="border mb-2 p-2">
+              <div class="d-flex align-items-center">
+                <input class="form-check-input static-check my-auto ml-0" type="checkbox"
+                  [checked]="subModulos.asignado === 1" (change)="asignarPermiso(subModulos)">
+                <span class="ml-4">{{ subModulos.mpm_nombre }}</span>
+                <span class="custom-tooltipA tooltip-bottom my-auto cursor-pointer"
+                  [attr.data-title]="formatTooltip(subModulos.mpm_descripcion)">
+                  <i class="fas fa-info-circle  ml-1"></i>
+                </span>
+              </div>
+
+              <div class="d-flex flex-wrap pl-4">
+                @for (permiso of subModulos.children; track permiso.mpm_permiso) {
+                <div class=" p-2">
+                  <div class="form-check form-check-inline d-flex align-items-center">
+                    <input class="form-check-input my-auto" type="checkbox" [checked]="permiso.asignado === 1"
+                      (change)="asignarPermiso(permiso)">
+                    <span class="custom-tooltipA tooltip-bottom my-auto flex-grow-1 cursor-pointer"
+                      [attr.data-title]="formatTooltip(permiso.mpm_descripcion)">
+                      <i class="fas fa-info-circle  ml-1"></i>
+                    </span>
+                    <label class="form-check-label ml-2">
+                      {{ permiso.mpm_nombre }}
+                    </label>
+                  </div>
+                </div>
+                }
+              </div>
+            </div>
+            }
+          </div>
+          }
+        </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>

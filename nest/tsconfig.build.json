@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "..",
+    "outDir": "./dist",
+    "ignoreDeprecations": "6.0"
+  },
+  "include": ["src/**/*", "../clients/*/backend/**/*"],
+  "exclude": ["node_modules", "dist", "test", "**/*spec.ts"]
+}

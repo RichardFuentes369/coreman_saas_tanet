@@ -1,0 +1,10 @@
+{
+  "name": "entornouts",
+  "database": "core_entornouts",
+  "createdAt": "2026-12-18T15:16:04.953Z",
+  "envFile": "nest/.env.entornouts",
+  "backend": "clients/entornouts/backend/entornouts.module.ts",
+  "frontend": "clients/entornouts/frontend/index.ts",
+  "coreBackend": "nest/src/core",
+  "coreFrontend": "angular/src/app/mods"
+}

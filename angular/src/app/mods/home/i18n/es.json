@@ -1,0 +1,30 @@
+{
+  "MESSAGE_TITLE_PAGE_LOGIN": "Control Inteligente de Inventarios",
+  "MESSAGE_PAGE_LOGIN": "Optimiza la trazabilidad, reduce pérdidas y mantén el control total de tus productos en tiempo real.",
+  "WORD_SECURITY": "Máxima seguridad",
+  "WORD_REPORT": "Reportes en vivo",
+  "SECTION_APP": {
+    "TARGET": "Módulo Oficial de Control",
+    "TITLE": "Núcleo de Gestión y Operaciones",
+    "SUBTITLE": "Una solución integral y modular para la administración, trazabilidad y control de tus procesos. Optimiza cada flujo de trabajo con datos en tiempo real."
+  },
+  "SECTION_MODULES": {
+    "TARGET": "Panel de Control Principal",
+    "TITLE": "Explora nuestros módulos",
+    "SUBTITLE": "Selecciona o visualiza las herramientas disponibles para la gestión integral de tu sistema."
+  },
+  "SECTION_CONTACTS": {
+    "TARGET": "Contactanos",
+    "SUBTITLE": ""
+  },
+  "SECTION_DOWNLOADERS": {
+    "TARGET": "PDF Descargables",
+    "TITLE": "Documentación técnica",
+    "SUBTITLE": "Accede y descarga los manuales de usuario y guías de configuración rápida en formato PDF.",
+    "PDF_LINK": "Descargar PDF",
+    "MANUAL_GUIA": "Guía de Configuración",
+    "MANUAL_WEB": "Manual de Usuario (WEB)",
+    "MANUAL_CLOUDFLARE": "Configuración tunnel cloudflare",
+    "MANUAL_MOBILE": "Manual de Usuario (MÓVIL)"
+  }
+}

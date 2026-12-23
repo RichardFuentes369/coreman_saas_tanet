@@ -1,0 +1,658 @@
+/* ==========================================================================
+   1. HOST & ESTILOS GLOBALES DEL COMPONENTE
+   ========================================================================== */
+:host {
+  display: block;
+  height: 100vh;
+  overflow: hidden;
+
+  .h-custom {
+    height: 4rem !important;
+  }
+
+  .bg-line-separator-customer {
+    background-color: var(--layout-admin-side_line_color_separator) !important;
+  }
+
+  .custom-breadcrum {
+    background-color: var(--layout-breadcrumbs-bg_color_breadcrumb) !important;
+  }
+
+  .bg-background-side-custom {
+    background-color: var(--layout-admin-side_color_background) !important;
+  }
+
+  .icon-customer {
+    color: var(--layout-admin-side_color_background) !important;
+  }
+
+  .bg_side_text,
+  .bg_side_icon {
+    color: var(--layout-admin-side_color_icon_text) !important;
+    transition: color 0.3s ease;
+
+    &:hover {
+      color: color-mix(in srgb,
+          var(--layout-admin-side_color_icon_text),
+          var(--layout-admin-side_color_hover_icon_text) var(--layout-admin-side_color_hover_amount)) !important;
+    }
+  }
+
+  .bg-gradient-header-custom {
+    background-color: var(--layout-admin-header_color_background) !important;
+  }
+
+  .system-footer {
+    background-color: var(--layout-admin-footer_color_background) !important;
+    /* Coincide con la barra/fondo gris oscuro del sistema */
+    color: #d1d5db;
+    font-size: 0.775rem;
+  }
+
+  .system-footer .hover-underline:hover {
+    text-decoration: underline !important;
+    color: var(--layout-admin-footer_color_text) !important;
+  }
+
+  .system-footer .dev-item {
+    background: rgba(255, 255, 255, 0.04);
+    padding: 2px 8px;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .text-custom-footer {
+    color: var(--layout-admin-footer_color_text) !important;
+  }
+
+  .text_nickname {
+    color: var(--layout-admin-heder_color_icons) !important;
+  }
+
+  .color_icons {
+    color: var(--layout-admin-heder_color_icons) !important;
+  }
+
+  .dropdawn_color_text {
+    color: var(--layout-admin-dropdawn_text_color) !important;
+  }
+
+  .border-custom-color {
+    border-bottom: 0.25rem solid var(--layout-admin-header_color_line) !important;
+  }
+}
+
+/* ==========================================================================
+   2. LAYOUT WRAPPER & CONTENEDOR PRINCIPAL
+   ========================================================================== */
+#wrapper {
+  display: flex !important;
+  flex-direction: row !important;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  position: relative;
+}
+
+#content-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+  min-width: 0;
+}
+
+#content-scroll-area {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--layout-admin-main_background_color) !important;
+  z-index: 1;
+  position: relative;
+  -webkit-overflow-scrolling: touch;
+}
+
+#content {
+  flex: 1;
+}
+
+.sticky-footer {
+  flex-shrink: 0;
+  padding: 1rem 0;
+}
+
+/* Selector para cambiar el modo de navegación en la Topbar */
+.nav-mode-selector {
+  .btn {
+    border-color: rgba(255, 255, 255, 0.3);
+    opacity: 0.7;
+    transition: all 0.2s ease;
+
+    &:hover,
+    &.active {
+      opacity: 1;
+      background-color: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.6);
+    }
+  }
+}
+
+.main-header-nav {
+  position: sticky;
+  top: 0;
+  z-index: 1040;
+}
+
+/* ==========================================================================
+   3. NAVBAR SUPERIOR STICKY (Navegación horizontal justo encima del breadcrumb)
+   ========================================================================== */
+.top-horizontal-navbar {
+  position: sticky;
+  top: 4rem;
+  z-index: 1030 !important;
+  opacity: 1;
+  transform: translateY(0);
+  max-height: 10rem;
+  overflow: visible;
+
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+
+  &.navigation-navbar-hidden {
+    opacity: 0;
+    transform: translateY(-1.5rem);
+    max-height: 0 !important;
+    pointer-events: none;
+  }
+
+  .nav-pills {
+    gap: 0.5rem;
+    padding: 0.4rem 0;
+
+    .dropdown-menu {
+      z-index: 1050 !important;
+    }
+  }
+
+  /* Estilo base de los enlaces del menú superior */
+  .nav-link {
+    white-space: nowrap;
+    border-radius: 0.5rem !important;
+    cursor: pointer;
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 0.5rem 1rem !important;
+    background-color: transparent !important;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    /* Efecto Hover */
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.08) !important;
+
+      *,
+      i,
+      span,
+      .bg_side_text,
+      .bg_side_icon {
+        color: #ffffff !important;
+      }
+    }
+
+    &:focus,
+    &:active {
+      box-shadow: none !important;
+      background-color: rgba(255, 255, 255, 0.1) !important;
+    }
+
+    /* Estado cuando el menú está desplegado (solo rota la flecha, no pinta el fondo) */
+    &.show,
+    &[aria-expanded="true"] {
+      .dropdown-arrow {
+        transform: rotate(180deg);
+      }
+    }
+
+    /* Estado Activo personalizado (cuando la ruta coincide) */
+    &.active-custom {
+      background-color: rgba(255, 255, 255, 0.12) !important;
+      font-weight: 600;
+
+      *,
+      i,
+      span,
+      .bg_side_text,
+      .bg_side_icon {
+        color: #ffffff !important;
+      }
+
+      /* Barra indicadora en la parte izquierda */
+      &::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 20%;
+        height: 60%;
+        width: 3.5px;
+          background-color: var(--layout-admin-header_color_background, #00a650) !important;
+        border-radius: 0 4px 4px 0;
+      }
+    }
+  }
+
+  /* Soporte si la clase active-custom se asigna directamente al contenedor <li> */
+  .nav-item.active-custom>.nav-link {
+    background-color: rgba(255, 255, 255, 0.12) !important;
+    font-weight: 600;
+
+    *,
+    i,
+    span,
+    .bg_side_text,
+    .bg_side_icon {
+      color: #ffffff !important;
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 20%;
+      height: 60%;
+      width: 3.5px;
+          background-color: var(--layout-admin-header_color_background, #00a650) !important;
+      border-radius: 0 4px 4px 0;
+    }
+  }
+
+  /* Menú desplegable (Dropdown) flotante y limpio */
+  .dropdown-menu {
+    margin-top: 0.5rem;
+    border-radius: 0.75rem;
+    padding: 0.5rem;
+    background-color: var(--layout-admin-side_dropdawn_background, #ffffff);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2), 0 8px 10px -6px rgba(0, 0, 0, 0.1) !important;
+    border: none;
+
+    .dropdown-item {
+      color: var(--layout-admin-side_dropdawn_text_color, #333333);
+      font-size: 0.85rem;
+      padding: 0.55rem 1rem;
+      border-radius: 0.5rem;
+      transition: all 0.15s ease-in-out;
+
+      &:hover {
+        background-color: var(--layout-admin-side_dropdown_hover_background, #f1f5f9) !important;
+        color: #0f172a !important;
+        transform: translateX(2px);
+      }
+
+      &.active {
+        background-color: var(--layout-admin-header_color_background, #00a650) !important;
+        color: #ffffff !important;
+        font-weight: 600;
+      }
+    }
+  }
+}
+
+/* ==========================================================================
+   4. SIDEBAR MODERNO (Estilo 2026 adaptado)
+   ========================================================================== */
+#accordionSidebar {
+  height: 100vh;
+  min-height: 100vh;
+  flex-shrink: 0;
+  z-index: 1040;
+  display: flex;
+  flex-direction: column;
+  width: 16rem;
+  background-color: var(--layout-admin-side_color_background) !important;
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.08);
+  padding: 0.5rem 0.6rem;
+  margin: 0;
+  list-style: none;
+
+  opacity: 1;
+  transform: translateX(0);
+  overflow: visible;
+
+  transition:
+    width 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.25s ease,
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+
+  will-change: width, opacity, transform;
+
+  &.navigation-sidebar-hidden {
+    width: 0 !important;
+    min-width: 0 !important;
+    max-width: 0 !important;
+    opacity: 0;
+    transform: translateX(-2rem);
+    overflow: hidden !important;
+    pointer-events: none;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  @media (min-width: 721px) {
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      /* Agrega aquí los estilos que quieras para pantallas grandes */
+    }
+  }
+
+  @media (min-width: 769px) {
+    .nav-item {
+      border-radius: 0.5rem;
+      margin-bottom: 0.2rem;
+
+      .nav-link {
+        display: flex;
+        align-items: center;
+        border-radius: 0.5rem;
+        text-decoration: none;
+        transition: background-color 0.2s ease;
+
+        >i,
+        .bg_side_icon {
+          width: 1.25rem;
+          text-align: center;
+          font-size: 1.05rem;
+          flex-shrink: 0;
+        }
+
+        .collapse-arrow {
+          transition: transform 0.25s ease;
+        }
+
+        &:not(.collapsed) .collapse-arrow {
+          transform: rotate(90deg);
+        }
+
+        .bg_side_text {
+          margin: 0 !important;
+          white-space: nowrap;
+        }
+      }
+
+      /* Hover e item activo del menú lateral */
+      .nav-link:hover {
+        background-color: rgba(255, 255, 255, 0.08);
+      }
+    }
+
+    .nav-item.active {
+      >.nav-link {
+        background-color: rgba(255, 255, 255, 0.12);
+        font-weight: 600;
+        position: relative;
+
+        &::before {
+          content: '';
+          position: absolute;
+          left: -0.6rem;
+          top: 15%;
+          bottom: 15%;
+          width: 4px;
+          border-radius: 0 4px 4px 0;
+          background-color: var(--layout-admin-header_color_background, #00a650) !important;
+        }
+      }
+    }
+
+    /* Submenús */
+    .collapse-inner {
+      background-color: var(--layout-admin-side_dropdawn_background, #ffffff) !important;
+      border-radius: 0.5rem;
+      padding: 0.4rem !important;
+
+      .collapse-item {
+        color: var(--layout-admin-side_dropdawn_text_color, #333333) !important;
+        font-size: 0.85rem;
+        padding: 0.55rem 0.85rem !important;
+        border-radius: 0.35rem;
+        text-decoration: none;
+        display: block;
+
+        &:hover {
+          background-color: var(--layout-admin-side_dropdown_hover_background, rgba(0, 0, 0, 0.05)) !important;
+        }
+
+        &.active {
+          background-color: var(--layout-admin-header_color_background, #00a650) !important;
+          color: #ffffff !important;
+          font-weight: 600;
+        }
+      }
+    }
+
+    /* ESTADO TOGGLED (Minimizado) */
+    &.toggled {
+      width: 5rem !important;
+
+      .logo-container,
+      .sidebar-heading,
+      .collapse-arrow,
+      .bg_side_text {
+        display: none !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+      }
+
+      .sidebar-brand-wrapper {
+        justify-content: center !important;
+        padding: 1rem 0 !important;
+      }
+
+      .sidebar-footer {
+        .toggle-icon {
+          transform: rotate(180deg);
+        }
+      }
+
+      .nav-item {
+        position: relative !important;
+
+        .nav-link {
+          display: flex !important;
+          flex-direction: column !important;
+          align-items: center !important;
+          justify-content: center !important;
+          padding: 0.65rem 0 !important;
+          width: 100% !important;
+
+          >i,
+          .bg_side_icon {
+            margin: 0 !important;
+            font-size: 1.25rem !important;
+          }
+
+          .bg_side_text {
+            display: none !important;
+          }
+        }
+
+        .collapse,
+        .collapsing {
+          display: none !important;
+        }
+
+        /* Popover flotante al pasar el mouse colapsado */
+        &:hover>.collapse,
+        >.collapse.show {
+          display: block !important;
+          visibility: visible !important;
+          opacity: 1 !important;
+          position: absolute !important;
+          left: 100% !important;
+          top: 0 !important;
+          z-index: 2000 !important;
+          min-width: 12.5rem;
+          background-color: var(--layout-admin-side_dropdawn_background, #ffffff) !important;
+          border: 1px solid rgba(0, 0, 0, 0.08);
+          border-radius: 0.5rem;
+          box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.15) !important;
+          padding: 0.35rem !important;
+          margin-left: 0.25rem;
+
+          .collapse-inner {
+            background-color: transparent !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+
+            .collapse-item {
+              color: var(--layout-admin-side_dropdawn_text_color, #333333) !important;
+              padding: 0.55rem 0.85rem !important;
+              border-radius: 0.35rem;
+              font-size: 0.85rem;
+              text-decoration: none;
+              display: block;
+              transition: background-color 0.2s ease, color 0.2s ease;
+
+              &:hover {
+                background-color: var(--layout-admin-side_dropdown_hover_background, rgba(0, 0, 0, 0.05)) !important;
+                color: var(--layout-admin-side_dropdawn_text_color, #111111) !important;
+              }
+
+              &.active {
+                background-color: var(--layout-admin-header_color_background, #00a650) !important;
+                color: #ffffff !important;
+                font-weight: 600;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  @media (max-width: 768px) {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    width: 100vw !important;
+    max-width: 100vw !important;
+    height: 100vh;
+    height: 100dvh;
+    z-index: 2000 !important;
+
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1) !important;
+
+    &.navigation-sidebar-hidden,
+    &.toggled {
+      transform: translateX(-100%) !important;
+      opacity: 0;
+      pointer-events: none !important;
+    }
+
+    &:not(.toggled):not(.navigation-sidebar-hidden) {
+      transform: translateX(0) !important;
+      pointer-events: auto !important;
+      padding-bottom: 3rem;
+    }
+  }
+}
+
+/* ==========================================================================
+   5. BREADCRUMBS Y COMPONENTES
+   ========================================================================== */
+.topbar-secondary-sticky {
+  position: sticky;
+  z-index: 1020;
+  padding: 0.25rem;
+  top: 4rem;
+}
+
+@media (max-width: 991.98px) {
+  .hide-on-mobile {
+    display: none !important;
+  }
+}
+
+.dropdown-menu {
+  background-color: var(--layout-admin-dropdawn_background) !important;
+
+  .dropdown-item {
+    color: var(--layout-admin-side_dropdawn_text_color) !important;
+
+    &:hover {
+      background-color: var(--layout-admin-side_dropdown_hover_background) !important;
+      color: var(--layout-admin-side_dropdawn_text_color) !important;
+    }
+  }
+}
+
+.logo-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  .menu-toggle-btn,
+  .navbar-brand-logo {
+    opacity: 1;
+    transform: scale(1) translateX(0);
+    visibility: visible;
+    transition:
+      opacity 0.35s ease-in-out,
+      transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+      visibility 0.35s ease-in-out;
+  }
+
+  .navbar-brand-logo {
+
+    .logo-img-wrapper,
+    .logo-container {
+      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease;
+    }
+
+    &.is-hidden {
+      position: absolute;
+      left: 0;
+      opacity: 0;
+      transform: scale(0.85) translateX(-15px);
+      visibility: hidden;
+      pointer-events: none;
+    }
+  }
+
+  .menu-toggle-btn {
+    &.is-hidden {
+      position: absolute;
+      left: 0;
+      opacity: 0;
+      transform: scale(0.6) rotate(-90deg);
+      visibility: hidden;
+      pointer-events: none;
+    }
+  }
+}
+
+::ng-deep {
+  .modal {
+    z-index: 2000 !important;
+  }
+
+  .modal-backdrop {
+    z-index: 1900 !important;
+  }
+
+  .modal-open {
+    overflow: hidden !important;
+    padding-right: 0 !important;
+  }
+}

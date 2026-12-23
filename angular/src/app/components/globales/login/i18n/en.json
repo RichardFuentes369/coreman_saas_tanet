@@ -1,0 +1,13 @@
+{
+  "WORD_ADMIN": "Funcionario",
+  "WORD_USER": "Estándar",
+  "TITLE_WELCOME": "Welcome",
+  "PLACEHOLDER_EMAIL": "Email",
+  "PLACEHOLDER_PASSWORD": "Password",
+  "LABEL_REMEMBER": "Remember",
+  "TEXT_LOGIN": "Login",
+  "TEXT_FORGOT_PASSWORD": "Forget password!",
+  "TEXT_CREATE_ACCOUNT": "Create an Account!",
+  "ACCESS_TEXT": "System Access",
+  "MESSAGE_INPUT_CREDENTIALS": "Enter your credentials to continue"
+}

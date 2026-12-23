@@ -1,0 +1,127 @@
+:host {
+  .border-custom-color {
+    border-bottom: 0.25rem solid var(--layout-admin-header_color_line) !important;
+  }
+
+  .bg-separator-customer {
+    background-color: var(--layout-index-side-separator) !important;
+  }
+
+  .bg-gradient-header-custom {
+    background-color: var(--layout-index-header_color_background) !important;
+  }
+
+  .banner_custom {
+    background-color: #000000;
+  }
+
+  .bg_side_text,
+  .bg_side_icon {
+    color: var(--layout-index-logo_color_icon_text) !important;
+    transition: color 0.3s ease;
+
+    &:hover {
+      color: color-mix(in srgb, var(--layout-index-logo_color_icon_text), red 50%) !important;
+    }
+  }
+
+  #content-wrapper {
+    background-color: var(--layout-index-back_color_background) !important;
+  }
+
+  .bg-gradient-footer-custom {
+    background-color: var(--layout-index-footer_color_background) !important;
+  }
+
+  @media (max-width: 991.98px) {
+    .hide-on-mobile {
+      display: none !important;
+    }
+  }
+
+  .text-custom-footer {
+    color: var(--layout-index-footer_text_background) !important;
+
+    a {
+      transition: opacity 0.2s ease-in-out;
+
+      &:hover {
+        opacity: 0.8;
+        text-decoration: underline !important;
+      }
+    }
+  }
+
+  /* Clase centralizada para manejar el espacio exacto entre Header Fijo y Footer Flotante */
+  .page-content-container {
+    /* 
+      Calcula dinámicamente: 
+      - Margen superior de 8.5rem para limpiar el espacio del menú superior fijo.
+      - Padding inferior de 5rem para garantizar que la tarjeta flotante del footer 
+        nunca se monte sobre el contenido del router-outlet.
+    */
+    margin-top: 7rem !important;
+    padding-bottom: 0rem !important;
+    min-height: calc(100vh - 14rem);
+  }
+
+  /* Estilos específicos para las tarjetas de los desarrolladores */
+  .dev-card {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: transform 0.3s ease, background-color 0.3s ease;
+  }
+
+  .dev-avatar {
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Contenedor principal del footer */
+  .footer-moderno {
+    background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+    position: relative;
+    width: 100%;
+    margin-top: auto;
+    padding-top: 1px;
+  }
+
+  /* Tarjeta flotante principal con margen superior equilibrado */
+  .card-flotante-devs {
+    margin-top: -55px; 
+    margin-bottom: 24px;
+    background-color: #ffffff;
+    border-radius: 1.25rem !important;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15) !important;
+    position: relative;
+    z-index: 10;
+  }
+
+  .subtitle-custom {
+    color: var(--modal-label_text_color);
+    opacity: 0.75;
+    margin: 0;
+  }
+
+  /* Franja inferior limpia */
+  .footer-bottom-bar {
+    background-color: var(--layout-index-footer_color_background) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .card-custom {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    border-radius: 20px;
+    border: none;
+    background: var(--modal-back_color_background) !important;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  }
+}

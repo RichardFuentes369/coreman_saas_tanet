@@ -1,0 +1,10 @@
+{
+  "name": "prueba",
+  "database": "core_prueba",
+  "createdAt": "2026-12-18T15:03:23.564Z",
+  "envFile": "nest/.env.prueba",
+  "backend": "clients/prueba/backend/prueba.module.ts",
+  "frontend": "clients/prueba/frontend/index.ts",
+  "coreBackend": "nest/src/core",
+  "coreFrontend": "angular/src/app/mods"
+}

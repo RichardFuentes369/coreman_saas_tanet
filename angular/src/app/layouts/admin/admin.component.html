@@ -1,0 +1,334 @@
+<div id="wrapper" [class.layout-navbar-mode]="tipoNavegacion === 'navbar'">
+  <!-- SIDEBAR LATERAL -->
+  <ul class="navbar-nav bg-background-side-custom sidebar sidebar-dark accordion" [class.toggled]="minimizarSliderbar"
+    [class.navigation-sidebar-hidden]="tipoNavegacion !== 'sidebar'" id="accordionSidebar">
+
+    <!-- LOGO & BRAND AREA -->
+    <a class="nav-link d-flex align-items-center justify-content-center flex-column flex-md-row mb-0 pb-0"
+      routerLinkActive="active" [routerLink]="LAYOUT_PAGE_DASHBOARD">
+      <div class="bg-white rounded-5 shadow-sm" style="position: relative; z-index: 1;">
+        <img src="assets/images/img_logo.png" alt="" width="50">
+      </div>
+
+      <div class="logo-container bg-white d-inline-block mt-md-0 ml-md-n3 mr-md-3 rounded-bottom rounded-top shadow-sm"
+        style="position: relative; z-index: 0;" [class.d-none]="minimizarSliderbar">
+        <span class="text-dark titleApp font-weight-bold pl-2 ml-2 mr-2 mt-1 mb-1 text-center"
+          style="line-height: 0.9; display: block;" [innerHTML]="nameApp">
+        </span>
+      </div>
+    </a>
+
+    <div class="text-center">
+      <span class="badge badge-dark text-white-50 border border-secondary px-1"
+        style="font-size: 0.55rem; font-weight: 400;">
+        v 1.0
+      </span>
+    </div>
+
+    <hr class="sidebar-divider bg-line-separator-customer my-2">
+
+    <!-- MENU INICIAL -->
+    <li class="nav-item" [class.active]="isRouteActive('/admin/mod', true)">
+      <a class="nav-link d-flex align-items-center px-3 py-2" [routerLink]="LAYOUT_ADMIN_PAGE_MENU">
+        <i class="bg_side_icon fa fa-th mr-2" aria-hidden="true"></i>
+        <span class="bg_side_text">{{ 'mod-main.PAGES_MENU' | translate }}</span>
+      </a>
+    </li>
+
+    <hr class="sidebar-divider bg-line-separator-customer my-2">
+
+    <div class="sidebar-heading px-3 py-1 text-uppercase font-weight-bold" style="font-size: 0.68rem; opacity: 0.6;">
+      {{ 'layout-admin.WORD_MODULES' | translate}}
+    </div>
+
+    <!-- MODULO USUARIOS -->
+    @if(tienePermiso('usuarios', '', 0)){
+    <li class="nav-item" routerLinkActive="active">
+      <a class="nav-link collapsed d-flex align-items-center justify-content-between px-3 py-2" style="cursor: pointer;"
+        [attr.data-toggle]="minimizarSliderbar ? null : 'collapse'" data-target="#collapseUsers" aria-expanded="false"
+        aria-controls="collapseUsers" routerLinkActive="active" [routerLink]="LAYOUT_ADMIN_PAGE_USERS">
+        <div class="d-flex align-items-center">
+          <i class="bg_side_icon fa fa-users mr-2" aria-hidden="true"></i>
+          <span class="bg_side_text">{{ 'mod-main.PAGES_USERS' | translate }}</span>
+        </div>
+        <!-- <i class="fa fa-chevron-right collapse-arrow ml-auto" style="font-size: 0.7rem; opacity: 0.6;"></i> -->
+      </a>
+
+      <div id="collapseUsers" class="collapse" aria-labelledby="headingUsers"
+        [attr.data-parent]="minimizarSliderbar ? null : '#accordionSidebar'">
+        <div class="bg-white py-2 collapse-inner my-1 rounded shadow-sm">
+          @if(tienePermiso('usuarios', 'administradores', 1)){
+          <a class="collapse-item" routerLinkActive="active" [routerLink]="MOD_USER_PAGE_ADMIN">{{
+            'mod-users.BUTTON_ADMIN' | translate }}</a>
+          }
+          @if(tienePermiso('usuarios', 'finales', 1)){
+          <a class="collapse-item" routerLinkActive="active" [routerLink]="MOD_USER_PAGE_FINAL">{{
+            'mod-users.BUTTON_FINAL' | translate }}</a>
+          }
+        </div>
+      </div>
+    </li>
+    }
+
+    <hr class="sidebar-divider bg-line-separator-customer d-md-block mt-auto mb-2">
+
+    <!-- BOTON TOGGLE -->
+    <div class="text-center mb-3 px-2">
+      <button
+        class="btn btn-sm btn-block rounded-pill border-0 py-2 d-flex align-items-center justify-content-center text-white"
+        id="sidebarToggle" (click)="mostrarMenuLateral()" style="background: rgba(255, 255, 255, 0.1);">
+        <i class="fa fa-angle-left toggle-icon"></i>
+      </button>
+    </div>
+
+  </ul>
+
+  <div id="content-wrapper" class="d-flex flex-column">
+    <div id="content-scroll-area">
+      <!-- TOPBAR SUPERIOR HEADER -->
+      <nav
+        class="navbar navbar-expand navbar-light bg-gradient-header-custom topbar sticky-top pl-2 pr-2 h-custom main-header-nav">
+        <div class="d-flex align-items-center justify-content-between w-100"
+          [class.container]="tipoNavegacion === 'navbar'">
+
+          <!-- LADO IZQUIERDO: Botón Sidebar o Brand Logo -->
+          <div class="d-flex align-items-center logo-wrapper">
+            <!-- Botón de Hamburguesa para Sidebar -->
+            <i class="mx-4 icon_menu_bar fa fa-bars my-auto color_icons menu-toggle-btn"
+              [class.is-hidden]="tipoNavegacion !== 'sidebar'" style="cursor: pointer;"
+              (click)="mostrarMenuLateral()"></i>
+
+            <!-- Brand Logo en modo Navbar Superior -->
+            <a class="nav-link d-flex align-items-center justify-content-center flex-md-row p-0 navbar-brand-logo"
+              [class.is-hidden]="tipoNavegacion === 'sidebar'" routerLinkActive="active"
+              [routerLink]="LAYOUT_PAGE_DASHBOARD">
+              <div class="bg-white rounded-5 logo-img-wrapper" style="position: relative; z-index: 1;">
+                <img src="assets/images/img_logo.png" alt="Logo" width="50">
+              </div>
+
+              <div
+                class="logo-container bg-white d-inline-block mt-md-0 ml-md-n3 mr-md-3 ml-sm-n3 ml-n3 rounded-bottom rounded-top"
+                style="position: relative; z-index: 0;">
+                <span class="text-dark titleApp font-weight-bold pl-2 ml-2 mr-2 mt-1 mb-1 text-center"
+                  style="line-height: 0.9; display: block;" [innerHTML]="nameApp">
+                </span>
+              </div>
+            </a>
+          </div>
+
+          <!-- LADO DERECHO: Menú de Opciones y Usuario -->
+          <ul class="navbar-nav ml-auto d-flex align-items-center flex-row mb-0 list-unstyled">
+
+            <!-- SELECTOR DE NAVEGACIÓN (Sidebar vs Navbar) -->
+            <div class="topbar-divider d-none d-sm-block"></div>
+            <li class="nav-item dropdown no-arrow my-auto text-center">
+              <div class="btn-group btn-group-sm nav-mode-selector" role="group">
+                <button type="button" class="btn btn-outline-light btn-sm" [class.active]="tipoNavegacion === 'sidebar'"
+                  (click)="cambiarTipoNavegacion('sidebar')" title="Menú Lateral">
+                  <i class="fa fa-columns icon_menu_bar color_icons"></i>
+                </button>
+                <button type="button" class="btn btn-outline-light btn-sm" [class.active]="tipoNavegacion === 'navbar'"
+                  (click)="cambiarTipoNavegacion('navbar')" title="Menú Superior">
+                  <i class="fa fa-bars icon_menu_bar color_icons"></i>
+                </button>
+              </div>
+            </li>
+
+            <div class="topbar-divider d-none d-sm-block"></div>
+            <li class="nav-item dropdown no-arrow my-auto text-center">
+              <app-globales-idioma (cambioIdiomaEmitt)="idiomaCambiar($event)"></app-globales-idioma>
+            </li>
+
+            <div class="topbar-divider d-none d-sm-block"></div>
+            <li class="nav-item dropdown no-arrow my-auto text-center">
+              <app-globales-colormode></app-globales-colormode>
+            </li>
+
+            <!-- @if(tienePermiso('alertas', '', 0)){
+            <div class="topbar-divider d-none d-sm-block"></div>
+            <li class="nav-item dropdown no-arrow my-auto text-center">
+              <app-globales-notification></app-globales-notification>
+            </li>
+            } -->
+
+            <div class="topbar-divider d-none d-sm-block hide-on-mobile"></div>
+            <li class="nav-item dropdown no-arrow my-auto text-center">
+              <app-globales-fullscreem></app-globales-fullscreem>
+            </li>
+
+            <div class="topbar-divider d-none d-sm-block"></div>
+            <li class="nav-item dropdown no-arrow my-auto text-center">
+              <a class="nav-link" id="userDropdown" role="button" data-toggle="dropdown" data-display="static"
+                aria-haspopup="true" aria-expanded="false" style="cursor: pointer;">
+                <img class="img-profile rounded-circle" src="../../../assets/images/undraw_profile.svg" alt="Profile">
+                <span class="ml-3 mr-2 d-none d-lg-inline small text_nickname text-left"
+                  style="display: inline-block; vertical-align: middle;">
+                  {{firstName}} <br>
+                  {{lastName}}
+                </span>
+                <i class="ml-2 fa fa-chevron-down color_icons"></i>
+              </a>
+              <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in" aria-labelledby="userDropdown">
+                <a class="dropdown-item dropdawn_color_text" [routerLink]="LAYOUT_PAGE_PROFILE">
+                  <i class="fas fa-user fa-sm fa-fw mr-2 dropdawn_color_text"></i>
+                  {{ 'layout-admin.DRADROPDOW_MENU_PROFILE' | translate}}
+                </a>
+                <a class="dropdown-item dropdawn_color_text" [routerLink]="LAYOUT_PAGE_SETTINGS">
+                  <i class="fas fa-cogs fa-sm fa-fw mr-2 dropdawn_color_text"></i>
+                  {{ 'layout-admin.DRADROPDOW_MENU_SETTING' | translate}}
+                </a>
+                <div class="dropdown-divider"></div>
+                <a class="dropdown-item dropdawn_color_text" (click)="cerrarSession()" style="cursor: pointer;" aria-label="Cerrar sesión">
+                  <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 dropdawn_color_text" aria-hidden="true"></i>
+                  {{ 'layout-admin.DRADROPDOW_MENU_LOGOUT' | translate}}
+                </a>
+              </div>
+            </li>
+
+          </ul>
+        </div>
+      </nav>
+
+      <!-- NAVBAR SUPERIOR STICKY -->
+      <nav #navBarAzul
+        class="navbar navbar-expand navbar-dark bg-background-side-custom p-0 top-horizontal-navbar sticky-top shadow-sm px-3"
+        [class.navigation-navbar-hidden]="tipoNavegacion !== 'navbar'">
+
+        <!-- Contenedor adaptativo -->
+        <div class="w-100 mb-1 mt-1" [class.container]="tipoNavegacion === 'navbar'">
+          <ul class="navbar-nav align-items-center gap-1">
+
+            <!-- MENU PRINCIPAL -->
+            <li class="nav-item">
+              <a class="nav-link bg_side_text d-flex align-items-center gap-2 px-3"
+                [routerLink]="LAYOUT_ADMIN_PAGE_MENU"
+                [class.active-custom]="isRouteActive(LAYOUT_ADMIN_PAGE_MENU, true)"
+                style="border-radius: 0 !important; height: 100%;">
+                <i class="bg_side_icon fa fa-th" aria-hidden="true"></i>
+                <span class="bg_side_text">{{ 'mod-main.PAGES_MENU' | translate }}</span>
+              </a>
+            </li>
+
+            <!-- MODULO USUARIOS -->
+            @if(tienePermiso('usuarios', '', 0)){
+            <li class="nav-item dropdown"
+              [class.active-custom]="isRouteActive(MOD_USER_PAGE_ADMIN, false) || isRouteActive(MOD_USER_PAGE_FINAL, false)">
+
+              <a class="nav-link bg_side_text d-flex align-items-center justify-content-between px-3"
+                data-toggle="dropdown" data-display="static" role="button" aria-expanded="false"
+                style="border-radius: 0 !important; height: 100%;">
+
+                <div class="d-flex align-items-center gap-2">
+                  <i class="bg_side_icon fa fa-users" aria-hidden="true"></i>
+                  <span class="bg_side_text">{{ 'mod-main.PAGES_USERS' | translate }}</span>
+                </div>
+
+                <!-- Flechita indicadora que rota al abrir -->
+                <i class="fa fa-chevron-down dropdown-arrow ml-2"
+                  style="font-size: 0.75rem; transition: transform 0.25s ease;"></i>
+              </a>
+
+              <div class="dropdown-menu collapse-inner shadow border-0">
+                @if(tienePermiso('usuarios', 'administradores', 1)){
+                <a class="dropdown-item" [routerLink]="MOD_USER_PAGE_ADMIN" routerLinkActive="active">
+                  {{ 'mod-users.BUTTON_ADMIN' | translate }}
+                </a>
+                }
+                @if(tienePermiso('usuarios', 'finales', 1)){
+                <a class="dropdown-item" [routerLink]="MOD_USER_PAGE_FINAL" routerLinkActive="active">
+                  {{ 'mod-users.BUTTON_FINAL' | translate }}
+                </a>
+                }
+              </div>
+            </li>
+            }
+
+          </ul>
+        </div>
+      </nav>
+
+      <!-- BREADCRUMBS -->
+      <div class="topbar-secondary-sticky custom-breadcrum pr-4 d-flex align-items-center border-custom-color"
+        [style.top]="tipoNavegacion === 'navbar' ? 'calc(4rem + ' + navBarHeight + 'px)' : '4rem'"
+        [class.pl-4]="tipoNavegacion === 'sidebar'">
+        <div class="" [class.container]="tipoNavegacion === 'navbar'">
+          <span class="d-flex align-items-center my-n2 mr-2" style="cursor: pointer;">
+            <app-globales-breadcrumbs></app-globales-breadcrumbs>
+          </span>
+        </div>
+      </div>
+
+      <!-- CONTENIDO PRINCIPAL -->
+      <div id="content" class="container-fluid p-0" [class.container]="tipoNavegacion === 'navbar'"
+        [style.--offset-botoneria]="tipoNavegacion === 'navbar' ? 'calc(4rem + ' + navBarHeight + 'px)' : 'calc(4rem + ' + navBarHeight + 'px)'">
+        <div class="p-1 mt-3">
+          <router-outlet></router-outlet>
+        </div>
+      </div>
+
+      <footer class="system-footer border-top border-secondary border-opacity-25 py-2">
+        <div class="container-fluid px-3 px-lg-4" [class.container]="tipoNavegacion === 'navbar'">
+          <div class="row align-items-center justify-content-between g-2 text-system-footer">
+
+            <!-- Lado Izquierdo: Logotipo, Marca y Copyright -->
+            <div class="col-12 col-md-4 text-center text-md-start">
+              <div class="d-flex align-items-center justify-content-center justify-content-md-start flex-wrap gap-2">
+                <!-- <div
+            class="text-white rounded-3 shadow-sm d-flex align-items-center justify-content-center flex-shrink-0"
+            style="width: 26px; height: 26px; ">
+            <img [src]="urlLogoUts" alt="Logo UTS" class="img-fluid rounded-5 p-1"
+              style="max-height: 26px; object-fit: contain;">
+          </div> -->
+                <div class="d-flex align-items-center flex-wrap" style="font-size: 0.8rem;">
+                  <span class="fw-semibold text-light">{{ cleanedAppName }}</span>
+                  <span class="opacity-50 mx-1">&bull;</span>
+                  <span class="opacity-75">&copy; {{CURRENT_YEAR}}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Lado Derecho: Desarrollador -->
+            <div class="col-12 col-md-4 text-center text-md-end">
+              <div class="d-flex flex-column align-items-center align-items-md-end" style="font-size: 0.775rem;">
+                <!-- Redes Sociales en línea con color al hacer hover -->
+                <div class="d-flex flex-row align-items-center gap-2">
+                  <!-- WhatsApp (Hover verde) -->
+                  <a href="https://wa.me/573504284093" target="_blank" rel="noopener noreferrer"
+                    class="d-inline-flex align-items-center justify-content-center text-secondary opacity-75 text-success-hover transition-colors p-1 nav-link"
+                    style="--hover-color: #25d366;" title="Escribir por WhatsApp">
+                    <i class="fab fa-whatsapp" style="font-size: 0.95rem;" onmouseover="this.style.color='#25d366'"
+                      onmouseout="this.style.color=''"></i>
+                  </a>
+
+                  <!-- Instagram (Hover rosa/rojo de Instagram) -->
+                  <a href="https://www.instagram.com/bjr_96/" target="_blank" rel="noopener noreferrer"
+                    class="d-inline-flex align-items-center justify-content-center text-secondary opacity-75 transition-colors p-1 nav-link"
+                    title="Síguenos en Instagram">
+                    <i class="fab fa-instagram" style="font-size: 0.95rem;" onmouseover="this.style.color='#e1306c'"
+                      onmouseout="this.style.color=''"></i>
+                  </a>
+
+                  <!-- Correo (Hover amarillo/naranja) -->
+                  <a href="mailto:javierbaron6@gmail.com"
+                    class="d-inline-flex align-items-center justify-content-center text-secondary opacity-75 transition-colors p-1 nav-link"
+                    title="Enviar un correo">
+                    <i class="fas fa-envelope" style="font-size: 0.95rem;" onmouseover="this.style.color='#ffc107'"
+                      onmouseout="this.style.color=''"></i>
+                  </a>
+                </div>
+                <!-- Desarrollado por -->
+                <div class="d-flex align-items-center mt-1">
+                  <i class="fas fa-code me-1 text-primary" style="font-size: 0.7rem;"></i>
+                  <span class="text-secondary">Desarrollado por <span class="fw-semibold text-light">Javier
+                      Baron</span></span>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+</div>
