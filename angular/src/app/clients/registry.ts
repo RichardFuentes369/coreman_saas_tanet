@@ -13,8 +13,6 @@ export interface ClientExtension {
  */
 const registry: Record<string, () => Promise<ClientExtension>> = {
   // CLIENT_ENTRIES
-  entornouts: () => import('@clients/entornouts/frontend/index'),
-  prueba: () => import('@clients/prueba/frontend/index'),
 };
 
 export function getClientLoader(name: string | null | undefined) {

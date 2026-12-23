@@ -1,49 +1,38 @@
-# Boilerplate Angular + NestJS multi-cliente
+># 1) Boilerplate Angular + NestJS multi-cliente
 
-Angular + NestJS + TypeScript + MySQL. El código compartido vive en
-`nest/src/core` y `angular/src/app/mods`. Cada cliente hereda del core y añade
-solo lo suyo en `clients/<nombre>/{backend,frontend}`.
+## a. Instalar paquetes en proyecto Angular
+ * npm i --legacy-peer-deps
+ * ng serve
 
-## Crear un cliente
+## b. Instalar paquetes en proyecto Nest 
+ * npm i
+ * nest start --watch
 
-```bash
-cd nest
-npm run client:new 
-# ¿Qué nuevo cliente quieres crear? ppp
-```
+ 
 
-El script crea la carpeta del cliente, su `.env`, su base de datos y la
-configuración. Ver [clients/README.md](clients/README.md).
+># 2) Ejecutar proyecto
 
-## Crear solo una base de datos
+ ```
+ * NOTA: El arreglo "registry" alojado en el archivo "angular>src>app>clients>registry.ts" debe estar vacio si no existen clientes en la carpeta ./clients]
+  
+ ```
+## a. Nest
+ * bash
+ * cd nest
+ * ENV_FILE=.env npm run start:prod [Si solo correra el core]
+ * ENV_FILE=.env.prueba npm run start:prod [Si correra un cliente especifico, en este caso "prueba"]
 
-```bash
-cd nest
-npm run db:create
-# ¿Qué base de datos quieres crear? core_ppp
-```
+## b. angular 
+ * cd angular
+ * ng serve
 
-## Arrancar
+---
 
-```bash
-# Solo core
-cd nest && npm run build && npm run start:prod
+># 3) Creación de clientes
 
-# Un cliente
-cd nest && npm run build && ENV_FILE=.env.ppp npm run start:prod
-```
+## a. nest
+ *	npm run client:new -- prueba 
+ *	ENV_FILE=.env.prueba PORT=3000 npm run start:dev
 
-Más detalles en `clients/README.md`.
-
-
-## Documentación real
-
-
-> nest
-	npm run client:new -- prueba 
-	ENV_FILE=.env.prueba npm run start:dev
-	
-	ENV_FILE=.env.prueba2 PORT=3001 npm run start:dev
-
-> angular
-	npm run start
+## b. angular
+ *  npm run start
