@@ -63,6 +63,8 @@ CREATE TABLE IF NOT EXISTS `mod_usuarios_admin` (
   `email` varchar(255) NOT NULL,
   `password` varchar(255) NOT NULL,
   `isActive` tinyint(4) NOT NULL DEFAULT 1,
+  `failedLoginAttempts` int(11) NOT NULL DEFAULT 0,
+  `lockedUntil` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `IDX_c885318c449a37e806a7f87607` (`email`)
 ) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;

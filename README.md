@@ -8,7 +8,6 @@
  * npm i
  * nest start --watch
 
- 
 
 ># 2) Ejecutar proyecto
 
@@ -17,8 +16,6 @@
   
  ```
 ## a. Nest
- * bash
- * cd nest
  * ENV_FILE=.env npm run start:prod [Si solo correra el core]
  * ENV_FILE=.env.prueba npm run start:prod [Si correra un cliente especifico, en este caso "prueba"]
 
@@ -31,8 +28,15 @@
 ># 3) Creación de clientes
 
 ## a. nest
- *	npm run client:new -- prueba 
- *	ENV_FILE=.env.prueba PORT=3000 npm run start:dev
+ *	npm run client:new -- default 
+ *  ENV_FILE=.env.default \
+    ADMIN_EMAIL=admin@correo.com \
+    ADMIN_PASSWORD='Qwerty000001' \
+    ADMIN_FIRST_NAME='Admin' \
+    ADMIN_LAST_NAME='Admin' \
+    npm run admin:create
+ *	ENV_FILE=.env.default PORT=3000 npm run start:dev
+ * ENV_FILE=.env.default npm run db:migrate
 
 ## b. angular
  *  npm run start

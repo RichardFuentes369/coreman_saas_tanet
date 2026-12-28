@@ -6,22 +6,38 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const nestRoot = path.resolve(here, '..');
 const repoRoot = path.resolve(nestRoot, '..');
 
+function isSymlink(filePath) {
+  try {
+    return fs.lstatSync(filePath).isSymbolicLink();
+  } catch {
+    return false;
+  }
+}
+
+/** Crea `link -> target` solo si no existe o es un symlink distinto. */
 function ensureLink(link, target) {
   if (!fs.existsSync(target)) {
     console.warn(`[links] No existe ${target}; ejecuta npm install primero.`);
     return;
   }
 
-  try {
-    if (fs.existsSync(link) || fs.lstatSync(link).isSymbolicLink()) {
-      if (fs.readlinkSync(link) === target) return;
-      fs.unlinkSync(link);
+  if (isSymlink(link)) {
+    if (fs.readlinkSync(link) === target) {
+      console.log(`[links] ya enlazado: ${path.relative(repoRoot, link)}`);
+      return;
     }
-    fs.symlinkSync(target, link, 'dir');
-    console.log(`[links] ${path.relative(repoRoot, link)} -> ${path.relative(repoRoot, target)}`);
-  } catch (error) {
-    console.warn('[links] No se pudo crear el enlace:', error instanceof Error ? error.message : error);
+    fs.unlinkSync(link);
+  } else if (fs.existsSync(link)) {
+    console.warn(
+      `[links] ${path.relative(repoRoot, link)} existe y no es symlink; no se toca.`,
+    );
+    return;
   }
+
+  fs.symlinkSync(target, link, 'dir');
+  console.log(
+    `[links] ${path.relative(repoRoot, link)} -> ${path.relative(repoRoot, target)}`,
+  );
 }
 
 // Los archivos de clientes fuera de nest/angular necesitan ver ambos node_modules.

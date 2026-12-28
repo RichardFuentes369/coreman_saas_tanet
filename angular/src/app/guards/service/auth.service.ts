@@ -28,7 +28,7 @@ export class AuthService {
     let urlCopleta = environment.apiUrl + complemento
 
     let headers = {
-      WORD_KEY_AUTHORIZATION_GLOBAL: `${WORD_KEY_BEARER_GLOBAL} ${this.getToken()}`
+      [WORD_KEY_AUTHORIZATION_GLOBAL]: `${WORD_KEY_BEARER_GLOBAL} ${this.getToken()}`
     }
 
     try {
