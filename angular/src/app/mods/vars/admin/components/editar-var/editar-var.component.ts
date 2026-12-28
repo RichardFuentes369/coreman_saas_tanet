@@ -42,7 +42,7 @@ export class EditarVarComponent implements OnInit {
     private translate: TranslateService
   ) {
     this.validationSubject.pipe(
-      debounceTime(300), 
+      debounceTime(300),
       map(() => this.checkValidation())
     ).subscribe(isValid => {
       this.isFormValid = isValid;
@@ -92,11 +92,19 @@ export class EditarVarComponent implements OnInit {
         this.varJsonReal = await service.getDataVar(varId);
       }
 
+      const rawValor = this.varJsonReal?.data?.valor;
 
-    this.varJson.push(this.varJsonReal.data)
-    this.model.id = this.varJsonReal.data.id
-    this.model.nombre = this.varJsonReal.data.nombre
-    this.model.valor = this.varJsonReal.data.valor
+      this.varJson.push(this.varJsonReal.data)
+      this.model.id = this.varJsonReal.data.id
+      this.model.nombre = this.varJsonReal.data.nombre
+      if (rawValor === null || rawValor === undefined) {
+        this.model.valor = '';
+      } else if (typeof rawValor === 'object') {
+        this.model.valor = JSON.stringify(rawValor, null, 2);
+      } else {
+        this.model.valor = String(rawValor);
+      }
+
     } catch (error) {
       console.error('Error al inicializar el componente:', error);
     }
