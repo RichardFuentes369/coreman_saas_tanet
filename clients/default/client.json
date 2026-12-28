@@ -1,0 +1,10 @@
+{
+  "name": "default",
+  "database": "core_default",
+  "createdAt": "2026-12-28T20:45:34.910Z",
+  "envFile": "nest/.env.default",
+  "backend": "clients/default/backend/default.module.ts",
+  "frontend": "clients/default/frontend/index.ts",
+  "coreBackend": "nest/src/core",
+  "coreFrontend": "angular/src/app/mods"
+}
