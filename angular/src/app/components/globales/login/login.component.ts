@@ -59,6 +59,7 @@ export class LoginComponent implements OnInit {
   limpiarFormulario() {
     this.model.email = '';
     this.model.password = '';
+    this.typefield = 'password';
   }
 
   showPassword(){
