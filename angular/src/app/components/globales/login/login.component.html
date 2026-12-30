@@ -9,13 +9,13 @@
 
         <button type="button" class="btn btn-sm flex-fill rounded-pill py-2 font-weight-bold border-0"
           [ngClass]="isLoginAdmin ? 'bg-white shadow-sm text-dark' : 'text-muted bg-transparent'"
-          style="transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);" (click)="isLoginAdmin = true">
+          style="transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);" (click)="cambiarModoLogin(true)">
           {{ 'global-login.WORD_ADMIN' | translate}}
         </button>
 
         <button type="button" class="btn btn-sm flex-fill rounded-pill py-2 font-weight-bold border-0"
           [ngClass]="!isLoginAdmin ? 'bg-white shadow-sm text-dark' : 'text-muted bg-transparent'"
-          style="transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);" (click)="isLoginAdmin = false">
+          style="transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);" (click)="cambiarModoLogin(false)">
           {{ 'global-login.WORD_USER' | translate}}
         </button>
 

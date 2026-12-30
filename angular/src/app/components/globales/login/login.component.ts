@@ -45,14 +45,20 @@ export class LoginComponent implements OnInit {
   ngOnInit() {
     this.urlPeticion = this.router.url
     this.isLoginAdmin = this.urlPeticion.split('/').find(e => e == 'admin') ? true : false
+  }
 
-    // if(this.isLoginAdmin){
-    //   this.model.email = 'admin1@correo.com'
-    //   this.model.password = 'Qwerty9601'
-    // }else{
-    //   this.model.email = 'final1@gmail.com'
-    //   this.model.password = 'Qwerty9601'
-    // }
+  cambiarModoLogin(esAdmin: boolean) {
+    if (this.isLoginAdmin === esAdmin) {
+      return; 
+    }
+
+    this.isLoginAdmin = esAdmin;
+    this.limpiarFormulario();
+  }
+
+  limpiarFormulario() {
+    this.model.email = '';
+    this.model.password = '';
   }
 
   showPassword(){
