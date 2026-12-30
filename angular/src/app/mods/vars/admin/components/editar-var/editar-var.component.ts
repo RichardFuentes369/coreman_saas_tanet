@@ -100,9 +100,9 @@ export class EditarVarComponent implements OnInit {
       if (rawValor === null || rawValor === undefined) {
         this.model.valor = '';
       } else if (typeof rawValor === 'object') {
-        this.model.valor = JSON.stringify(rawValor, null, 2);
+        this.model.valor = JSON.stringify(rawValor, null, 2)
       } else {
-        this.model.valor = String(rawValor);
+        this.model.valor = String(rawValor)
       }
 
     } catch (error) {

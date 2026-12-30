@@ -13,6 +13,8 @@ export interface ClientExtension {
  */
 const registry: Record<string, () => Promise<ClientExtension>> = {
   // CLIENT_ENTRIES
+  pepsi: () => import('@clients/pepsi/frontend/index'),
+  cocacola: () => import('@clients/cocacola/frontend/index'),
   default: () => import('@clients/default/frontend/index'),
 };
 
